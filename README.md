@@ -1,3 +1,3 @@
 # salam-tracker
 
-صفحة متابعة مشروع سلام · التوريد من الصين. البيانات مش هون، بتنقرأ من Google Sheets عن طريق Apps Script.
+Project tracker page for Salam · Sourcing from China. The data is not here: it is read from Google Sheets through Apps Script.

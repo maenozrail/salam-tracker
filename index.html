@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-<title>سلام · التوريد من الصين · متابعة المشروع</title>
+<title>Salam · Sourcing from China · Project tracker</title>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,7 +74,7 @@ textarea.fld{min-height:70px;resize:vertical;line-height:1.6}
 .f{display:flex;flex-direction:column;gap:3px}
 .f>span{font-size:12px;color:var(--mute)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.fab{position:fixed;bottom:22px;inset-inline-start:22px;width:58px;height:58px;border-radius:50%;border:0;background:var(--pc);color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:30}
+.fab{position:fixed;bottom:22px;inset-inline-end:22px;width:58px;height:58px;border-radius:50%;border:0;background:var(--pc);color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:30}
 .ov{position:fixed;inset:0;background:rgba(20,22,26,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
 .ov.show{display:flex}
 .modal{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:18px}
@@ -110,54 +110,54 @@ textarea.fld{min-height:70px;resize:vertical;line-height:1.6}
 .alert{background:var(--redbg);color:var(--red);border-radius:12px;padding:8px 12px;font-size:13px;display:flex;gap:8px;align-items:center;cursor:pointer}
 .ndot{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:0 0 0 3px rgba(194,65,45,.18)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:right;color:var(--mute);font-size:12px;font-weight:500;padding:8px}
+th{text-align:left;color:var(--mute);font-size:12px;font-weight:500;padding:8px}
 td{padding:10px 8px;border-top:1px solid var(--soft);vertical-align:top}
 .scroll{overflow-x:auto}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div><div class="wm">سلام · التوريد من الصين</div><div class="sub" id="sync">بيحمّل…</div></div>
+  <div><div class="wm">Salam · Sourcing from China</div><div class="sub" id="sync">Loading…</div></div>
   <div class="me" id="me"></div>
 </div></header>
 <div class="wrap">
-  <nav id="tabs" aria-label="الأقسام"></nav>
-  <main id="app"><div class="empty">بيحمّل البيانات من الشيت…</div></main>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <main id="app"><div class="empty">Loading data from the sheet…</div></main>
 </div>
-<button class="fab" data-act="new" aria-label="إضافة">+</button>
+<button class="fab" data-act="new" aria-label="Add">+</button>
 <div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
-<div class="viewer" id="viewer" role="dialog" aria-modal="true"><div class="vh"><span id="vname"></span><span class="row" style="flex-wrap:nowrap"><button class="btn ghost" data-act="dl" style="min-height:36px">تحميل</button><button class="x" data-act="vclose" aria-label="إغلاق">✕</button></span></div><div class="vb" id="vbody"></div></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true"><div class="vh"><span id="vname"></span><span class="row" style="flex-wrap:nowrap"><button class="btn ghost" data-act="dl" style="min-height:36px">Download</button><button class="x" data-act="vclose" aria-label="Close">✕</button></span></div><div class="vb" id="vbody"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ---------- إعدادات المشروع ---------- */
-var CFG = { title: 'سلام · التوريد من الصين', store: 'sl' };
+/* ---------- Project settings ---------- */
+var CFG = { title: 'Salam · Sourcing from China', store: 'sl' };
 var API_URL = 'https://script.google.com/macros/s/AKfycbylpI6Sjsi38yp2aFbTgtT7sUFh7qhi4gkiOXoiQyoVdd-_l1Z3Y729Fbe6f4cHnrMN/exec';
 var EXT = { tabs: [], render: {}, home: null, badge: {}, fab: {}, act: {}, submit: {} };
 </script>
 <script>
-/* ================= سلام · التوريد من الصين ================= */
-var REQ_ST = ['جديد', 'الكتالوجات انبعتت', 'بدنا تفاصيل', 'صار طلبية', 'انلغى'];
-var ORD_ST = ['تأكيد', 'تصنيع', 'فحص جودة', 'جاهز', 'شحن', 'وصل'];
-var SHP_ST = ['بالتجهيز', 'طلعت', 'وصلت'];
-var BALL = ['معن', 'سلام', 'الزبون'];
-var CL_TYPES = ['شركتي', 'محوّل من معن'];
-var REF = { clients: 'زبون', requests: 'طلب', orders: 'طلبية', payments: 'دفعة', shipments: 'شحنة' };
-var NAMES = { clients: 'زبون', requests: 'طلب', orders: 'طلبية', payments: 'دفعة', maenCom: 'عمولة واصلة', shipments: 'شحنة', prices: 'سعر' };
-var BOSS = 'معن';
+/* ================= Salam · Sourcing from China ================= */
+var REQ_ST = ['New', 'Catalogs sent', 'Need details', 'Became order', 'Cancelled'];
+var ORD_ST = ['Confirmation', 'Production', 'Quality check', 'Ready', 'Shipping', 'Arrived'];
+var SHP_ST = ['Preparing', 'Sailed', 'Arrived'];
+var BALL = ['Maen', 'Salam', 'Client'];
+var CL_TYPES = ['My company', 'Referred by Maen'];
+var REF = { clients: 'Client', requests: 'Request', orders: 'Order', payments: 'Payment', shipments: 'Shipment' };
+var NAMES = { clients: 'Client', requests: 'Request', orders: 'Order', payments: 'Payment', maenCom: 'Commission received', shipments: 'Shipment', prices: 'Price' };
+var BOSS = 'Maen';
 
 EXT.tabs = function () {
-  var t = [['clients', 'الزباين'], ['requests', 'الطلبات'], ['orders', 'الطلبيات'], ['shipments', 'الشحنات'], ['prices', 'الأسعار']];
-  if (S.me === BOSS) t.push(['commission', 'عمولتي']);
+  var t = [['clients', 'Clients'], ['requests', 'Requests'], ['orders', 'Orders'], ['shipments', 'Shipments'], ['prices', 'Prices']];
+  if (S.me === BOSS) t.push(['commission', 'My commission']);
   return t;
 };
 
-/* ---------- حسابات ---------- */
+/* ---------- Calculations ---------- */
 function num(x) { return Number(x) || 0; }
 function rows(k) { return (S.data && S.data[k]) || []; }
 function rowOf(k, id) { return rows(k).filter(function (r) { return String(r.id) === String(id); })[0]; }
-function reqOpen(r) { return ['صار طلبية', 'انلغى'].indexOf(r.status) < 0; }
-function ordOpen(o) { return o.status !== 'وصل'; }
+function reqOpen(r) { return ['Became order', 'Cancelled'].indexOf(r.status) < 0; }
+function ordOpen(o) { return o.status !== 'Arrived'; }
 function calc(o) {
   var goods = num(o.goods), ship = num(o.ship), sc = num(o.salamCom), mc = num(o.maenCom);
   var total = num(o.total) || goods + ship + sc + mc;
@@ -171,18 +171,18 @@ function calc(o) {
 function alertsOf(k, r) {
   var a = [], t0 = today();
   if (k === 'orders' && ordOpen(r)) {
-    if (r.eta && dd(r.eta, t0) < 0) a.push('متأخرة عن التسليم ' + nDays(-dd(r.eta, t0)));
+    if (r.eta && dd(r.eta, t0) < 0) a.push('Delivery overdue by ' + nDays(-dd(r.eta, t0)));
     var c = calc(r);
-    if (c.payBy && dd(c.payBy, t0) < 0 && c.rem > 0.01) a.push('دفعة مستحقة من ' + nDays(-dd(c.payBy, t0)) + ' (' + money(c.rem) + ')');
+    if (c.payBy && dd(c.payBy, t0) < 0 && c.rem > 0.01) a.push('Payment overdue by ' + nDays(-dd(c.payBy, t0)) + ' (' + money(c.rem) + ')');
   }
   if (k === 'requests' && reqOpen(r)) {
     var last = r.edited || r.date;
-    if (last && dd(t0, last) > 3) a.push('ما في رد من ' + nDays(dd(t0, last)));
+    if (last && dd(t0, last) > 3) a.push('No reply for ' + nDays(dd(t0, last)));
   }
   return a;
 }
 function myBall(k, r) { return r.ball === S.me && (k === 'requests' ? reqOpen(r) : k === 'orders' ? ordOpen(r) : false); }
-function qcPending(o) { return S.me === BOSS && ordOpen(o) && !o.qc && attsFor('فحص جودة', o.id).length > 0; }
+function qcPending(o) { return S.me === BOSS && ordOpen(o) && !o.qc && attsFor('Quality check', o.id).length > 0; }
 function needsAction(k, r) { return myBall(k, r) || alertsOf(k, r).length > 0 || (k === 'orders' && qcPending(r)); }
 function clientActions(name) {
   return rows('requests').filter(function (r) { return r.client === name && needsAction('requests', r); }).length +
@@ -194,56 +194,56 @@ EXT.badge.clients = function () { return rows('clients').filter(function (c) { r
 EXT.badge.requests = function () { return rows('requests').filter(function (r) { return needsAction('requests', r); }).length; };
 EXT.badge.orders = function () { return rows('orders').filter(function (o) { return needsAction('orders', o); }).length; };
 
-/* ---------- كروت ---------- */
-function ballTag(r) { return r.ball ? '<span class="tag ' + (r.ball === S.me ? 't-green' : '') + '">الكرة عند ' + esc(r.ball === S.me ? 'إلك' : r.ball) + '</span>' : ''; }
+/* ---------- Cards ---------- */
+function ballTag(r) { return r.ball ? '<span class="tag ' + (r.ball === S.me ? 't-green' : '') + '">Ball with ' + esc(r.ball === S.me ? 'you' : r.ball) + '</span>' : ''; }
 function alertTags(k, r) { return alertsOf(k, r).map(function (x) { return '<span class="tag t-red">⚠ ' + esc(x) + '</span>'; }).join(''); }
 function reqCard(r) {
   return '<div class="card' + (myBall('requests', r) ? ' ball' : '') + (alertsOf('requests', r).length ? ' late' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="body">' +
-    '<div class="top"><span>طلب #' + esc(r.id) + ' · ' + esc(r.client) + '</span><span>' + esc(fmtDate(r.date)) + '</span></div>' +
+    '<div class="top"><span>Request #' + esc(r.id) + ' · ' + esc(r.client) + '</span><span>' + esc(fmtDate(r.date)) + '</span></div>' +
     '<div class="t">' + esc(String(r.what || '—').slice(0, 120)) + '</div>' +
     '<div class="meta"><span class="tag t-blue">' + esc(r.status) + '</span>' + ballTag(r) + alertTags('requests', r) +
-    (attsFor('طلب', r.id).length ? '<span class="tag">📎 ' + attsFor('طلب', r.id).length + '</span>' : '') + '</div></div></div>';
+    (attsFor('Request', r.id).length ? '<span class="tag">📎 ' + attsFor('Request', r.id).length + '</span>' : '') + '</div></div></div>';
 }
 function ordCard(o) {
   var c = calc(o);
   return '<div class="card' + (myBall('orders', o) || qcPending(o) ? ' ball' : '') + (alertsOf('orders', o).length ? ' late' : '') + '" data-act="item" data-k="orders" data-id="' + o.id + '"><div class="body">' +
-    '<div class="top"><span>طلبية #' + esc(o.id) + ' · ' + esc(o.client) + '</span><span>' + esc(fmtDate(o.date)) + '</span></div>' +
-    '<div class="t">' + money(c.total) + ' <span class="lbl">(بضاعة ' + money(c.goods) + ')</span></div>' +
-    '<div class="meta"><span class="tag t-blue">' + esc(o.status) + '</span>' + ballTag(o) + (o.eta ? '<span class="tag">التسليم ' + esc(fmtDate(o.eta)) + '</span>' : '') +
-    (o.qc ? '<span class="tag t-green">✓ الفحص</span>' : qcPending(o) ? '<span class="tag t-amber">بانتظار موافقتك على الفحص</span>' : '') + alertTags('orders', o) + '</div>' +
-    '<div class="lbl">مدفوع ' + money(c.paid) + ' من ' + money(c.total) + ' · ' + Math.round(c.pct * 100) + '%</div><div class="prog"><i style="width:' + Math.round(c.pct * 100) + '%"></i></div></div></div>';
+    '<div class="top"><span>Order #' + esc(o.id) + ' · ' + esc(o.client) + '</span><span>' + esc(fmtDate(o.date)) + '</span></div>' +
+    '<div class="t">' + money(c.total) + ' <span class="lbl">(goods ' + money(c.goods) + ')</span></div>' +
+    '<div class="meta"><span class="tag t-blue">' + esc(o.status) + '</span>' + ballTag(o) + (o.eta ? '<span class="tag">Delivery ' + esc(fmtDate(o.eta)) + '</span>' : '') +
+    (o.qc ? '<span class="tag t-green">✓ Inspection</span>' : qcPending(o) ? '<span class="tag t-amber">Waiting for your inspection approval</span>' : '') + alertTags('orders', o) + '</div>' +
+    '<div class="lbl">Paid ' + money(c.paid) + ' of ' + money(c.total) + ' · ' + Math.round(c.pct * 100) + '%</div><div class="prog"><i style="width:' + Math.round(c.pct * 100) + '%"></i></div></div></div>';
 }
 function shpCard(s) {
-  return '<div class="card" data-act="item" data-k="shipments" data-id="' + s.id + '"><div class="body"><div class="top"><span>شحنة #' + esc(s.id) + '</span><span>' + esc(s.carrier) + '</span></div>' +
-    '<div class="t">' + esc(s.container || 'بدون رقم كونتينر') + '</div><div class="meta"><span class="tag t-blue">' + esc(s.status) + '</span>' +
-    (s.sail ? '<span class="tag">طلعت ' + esc(fmtDate(s.sail)) + '</span>' : '') + (s.eta ? '<span class="tag">توصل ' + esc(fmtDate(s.eta)) + '</span>' : '') +
-    (s.orders ? '<span class="tag">طلبيات: ' + esc(s.orders) + '</span>' : '') + '</div></div></div>';
+  return '<div class="card" data-act="item" data-k="shipments" data-id="' + s.id + '"><div class="body"><div class="top"><span>Shipment #' + esc(s.id) + '</span><span>' + esc(s.carrier) + '</span></div>' +
+    '<div class="t">' + esc(s.container || 'No container number') + '</div><div class="meta"><span class="tag t-blue">' + esc(s.status) + '</span>' +
+    (s.sail ? '<span class="tag">Sailed ' + esc(fmtDate(s.sail)) + '</span>' : '') + (s.eta ? '<span class="tag">Arrives ' + esc(fmtDate(s.eta)) + '</span>' : '') +
+    (s.orders ? '<span class="tag">Orders: ' + esc(s.orders) + '</span>' : '') + '</div></div></div>';
 }
 function grid(list, fn, empty) { return list.length ? '<div class="grid">' + list.map(fn).join('') + '</div>' : '<div class="empty">' + empty + '</div>'; }
 
-/* ---------- الرئيسية: شو مطلوب هلأ ---------- */
+/* ---------- Home: what is needed now ---------- */
 EXT.home = function () {
   var h = '';
   rows('requests').filter(function (r) { return needsAction('requests', r); }).forEach(function (r) {
-    h += '<div class="item' + (myBall('requests', r) ? ' card ball' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">طلب · ' + esc(r.client) + '</span>' + ballTag(r) + alertTags('requests', r) + '</div><div style="font-weight:500">' + esc(String(r.what || '').slice(0, 100)) + '</div><div class="lbl">' + esc(r.status) + '</div></div>';
+    h += '<div class="item' + (myBall('requests', r) ? ' card ball' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">Request · ' + esc(r.client) + '</span>' + ballTag(r) + alertTags('requests', r) + '</div><div style="font-weight:500">' + esc(String(r.what || '').slice(0, 100)) + '</div><div class="lbl">' + esc(r.status) + '</div></div>';
   });
   rows('orders').filter(function (o) { return needsAction('orders', o); }).forEach(function (o) {
-    h += '<div class="item' + (myBall('orders', o) || qcPending(o) ? ' card ball' : '') + '" data-act="item" data-k="orders" data-id="' + o.id + '"><div class="row"><span class="tag t-blue">طلبية #' + esc(o.id) + ' · ' + esc(o.client) + '</span>' + ballTag(o) + (qcPending(o) ? '<span class="tag t-amber">وافق على الفحص</span>' : '') + alertTags('orders', o) + '</div><div style="font-weight:500">' + esc(o.status) + ' · ' + money(calc(o).total) + '</div></div>';
+    h += '<div class="item' + (myBall('orders', o) || qcPending(o) ? ' card ball' : '') + '" data-act="item" data-k="orders" data-id="' + o.id + '"><div class="row"><span class="tag t-blue">Order #' + esc(o.id) + ' · ' + esc(o.client) + '</span>' + ballTag(o) + (qcPending(o) ? '<span class="tag t-amber">Approve the inspection</span>' : '') + alertTags('orders', o) + '</div><div style="font-weight:500">' + esc(o.status) + ' · ' + money(calc(o).total) + '</div></div>';
   });
   return h;
 };
 
-/* ---------- الزباين ---------- */
+/* ---------- Clients ---------- */
 EXT.render.clients = function () {
   if (S.client) return clientPage(S.client);
   var list = rows('clients');
-  var h = '<div class="row between"><h2>الزباين <span class="cnt">' + list.length + '</span></h2><button class="btn" data-act="newrow" data-k="clients">+ زبون</button></div>';
+  var h = '<div class="row between"><h2>Clients <span class="cnt">' + list.length + '</span></h2><button class="btn" data-act="newrow" data-k="clients">+ Client</button></div>';
   return h + grid(list, function (c) {
     var n = clientActions(c.name);
     return '<div class="card' + (n ? ' ball' : '') + '" data-act="client" data-v="' + esc(c.name) + '"><div class="body"><div class="row between"><div class="t">' + esc(c.name) + '</div>' + (n ? '<span class="row" style="gap:6px"><span class="ndot"></span><span class="badge">' + n + '</span></span>' : '') + '</div>' +
-      '<div class="meta"><span class="tag">' + esc(c.type) + '</span><span class="tag">سلام ' + esc(c.salamPct) + '٪</span>' + (num(c.maenPct) ? '<span class="tag">معن ' + esc(c.maenPct) + '٪</span>' : '') + (c.contact ? '<span class="tag">' + esc(c.contact) + '</span>' : '') + '</div>' +
-      '<div class="lbl">' + rows('requests').filter(function (r) { return r.client === c.name && reqOpen(r); }).length + ' طلب مفتوح · ' + rows('orders').filter(function (o) { return o.client === c.name && ordOpen(o); }).length + ' طلبية شغّالة</div></div></div>';
-  }, 'لسا ما في زباين. اكبس «+ زبون».');
+      '<div class="meta"><span class="tag">' + esc(c.type) + '</span><span class="tag">Salam ' + esc(c.salamPct) + '%</span>' + (num(c.maenPct) ? '<span class="tag">Maen ' + esc(c.maenPct) + '%</span>' : '') + (c.contact ? '<span class="tag">' + esc(c.contact) + '</span>' : '') + '</div>' +
+      '<div class="lbl">' + rows('requests').filter(function (r) { return r.client === c.name && reqOpen(r); }).length + ' open requests · ' + rows('orders').filter(function (o) { return o.client === c.name && ordOpen(o); }).length + ' active orders</div></div></div>';
+  }, 'No clients yet. Click "+ Client".');
 };
 function clientPage(name) {
   var c = rows('clients').filter(function (x) { return x.name === name; })[0];
@@ -253,80 +253,80 @@ function clientPage(name) {
   var ords = rows('orders').filter(function (o) { return o.client === name; });
   var oids = ords.map(function (o) { return String(o.id); });
   var pays = rows('payments').filter(function (p) { return oids.indexOf(String(p.order)) >= 0; });
-  var shps = rows('shipments').filter(function (s) { return ords.some(function (o) { return String(o.shipment) === String(s.id); }) || String(s.orders || '').split(/[،,\s]+/).some(function (x) { return oids.indexOf(x) >= 0; }); });
-  var h = '<div class="row"><button class="pill" data-act="client" data-v="">→ كل الزباين</button></div>';
-  h += '<div class="box' + (n ? ' card ball' : '') + '" style="cursor:default"><div class="row between"><h1>' + esc(c.name) + '</h1>' + (n ? '<span class="row" style="gap:6px"><span class="ndot"></span><span class="badge">' + n + '</span><span class="lbl">بدها حركة منك</span></span>' : '<span class="tag t-green">ما في إشي معلّق عندك</span>') + '</div>' +
-    '<div class="meta" style="margin-top:6px"><span class="tag">' + esc(c.type) + '</span><span class="tag">عمولة سلام ' + esc(c.salamPct) + '٪</span><span class="tag">عمولة معن ' + esc(c.maenPct) + '٪</span>' + (c.contact ? '<span class="tag">المسؤول: ' + esc(c.contact) + '</span>' : '') + (c.phone ? '<span class="tag" dir="ltr">' + esc(c.phone) + '</span>' : '') + '</div>' +
+  var shps = rows('shipments').filter(function (s) { return ords.some(function (o) { return String(o.shipment) === String(s.id); }) || String(s.orders || '').split(/[,,\s]+/).some(function (x) { return oids.indexOf(x) >= 0; }); });
+  var h = '<div class="row"><button class="pill" data-act="client" data-v="">← All clients</button></div>';
+  h += '<div class="box' + (n ? ' card ball' : '') + '" style="cursor:default"><div class="row between"><h1>' + esc(c.name) + '</h1>' + (n ? '<span class="row" style="gap:6px"><span class="ndot"></span><span class="badge">' + n + '</span><span class="lbl">Needs action from you</span></span>' : '<span class="tag t-green">Nothing pending on you</span>') + '</div>' +
+    '<div class="meta" style="margin-top:6px"><span class="tag">' + esc(c.type) + '</span><span class="tag">Salam commission ' + esc(c.salamPct) + '%</span><span class="tag">Maen commission ' + esc(c.maenPct) + '%</span>' + (c.contact ? '<span class="tag">Contact: ' + esc(c.contact) + '</span>' : '') + (c.phone ? '<span class="tag" dir="ltr">' + esc(c.phone) + '</span>' : '') + '</div>' +
     (c.notes ? '<div class="muted" style="margin-top:6px;white-space:pre-wrap">' + esc(c.notes) + '</div>' : '') +
-    '<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="item" data-k="clients" data-id="' + c.id + '">تعديل بيانات الزبون</button><button class="btn" data-act="newrow" data-k="requests" data-v="' + esc(name) + '">+ طلب</button><button class="btn" data-act="newrow" data-k="orders" data-v="' + esc(name) + '">+ طلبية</button></div>' + attBar('زبون', c.id, true) + '</div>';
+    '<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="item" data-k="clients" data-id="' + c.id + '">Edit client details</button><button class="btn" data-act="newrow" data-k="requests" data-v="' + esc(name) + '">+ Request</button><button class="btn" data-act="newrow" data-k="orders" data-v="' + esc(name) + '">+ Order</button></div>' + attBar('Client', c.id, true) + '</div>';
   var tot = ords.reduce(function (s, o) { var x = calc(o); s.total += x.total; s.paid += x.paid; s.mc += x.mc; s.due += x.due; s.recv += x.recv; return s; }, { total: 0, paid: 0, mc: 0, due: 0, recv: 0 });
-  h += '<div class="stats"><div class="stat"><div class="n">' + money(tot.total) + '</div><div class="l">مجموع الطلبيات</div></div><div class="stat green"><div class="n">' + money(tot.paid) + '</div><div class="l">مدفوع</div></div><div class="stat ' + (tot.total - tot.paid > 0.01 ? 'amber' : '') + '"><div class="n">' + money(Math.max(0, tot.total - tot.paid)) + '</div><div class="l">باقي</div></div></div>';
-  h += '<h2>الطلبات <span class="cnt">' + reqs.length + '</span></h2>' + grid(reqs.slice().reverse(), reqCard, 'ما في طلبات.');
-  h += '<h2>الطلبيات <span class="cnt">' + ords.length + '</span></h2>' + grid(ords.slice().reverse(), ordCard, 'ما في طلبيات.');
-  h += '<h2>الدفعات <span class="cnt">' + pays.length + '</span></h2>' + payTable(pays);
-  h += '<h2>الشحنات <span class="cnt">' + shps.length + '</span></h2>' + grid(shps, shpCard, 'ما في شحنات.');
-  if (S.me === BOSS) h += '<h2>عمولتي من ' + esc(name) + '</h2>' + comTable(ords);
+  h += '<div class="stats"><div class="stat"><div class="n">' + money(tot.total) + '</div><div class="l">Orders total</div></div><div class="stat green"><div class="n">' + money(tot.paid) + '</div><div class="l">Paid</div></div><div class="stat ' + (tot.total - tot.paid > 0.01 ? 'amber' : '') + '"><div class="n">' + money(Math.max(0, tot.total - tot.paid)) + '</div><div class="l">Remaining</div></div></div>';
+  h += '<h2>Requests <span class="cnt">' + reqs.length + '</span></h2>' + grid(reqs.slice().reverse(), reqCard, 'No requests.');
+  h += '<h2>Orders <span class="cnt">' + ords.length + '</span></h2>' + grid(ords.slice().reverse(), ordCard, 'No orders.');
+  h += '<h2>Payments <span class="cnt">' + pays.length + '</span></h2>' + payTable(pays);
+  h += '<h2>Shipments <span class="cnt">' + shps.length + '</span></h2>' + grid(shps, shpCard, 'No shipments.');
+  if (S.me === BOSS) h += '<h2>My commission from ' + esc(name) + '</h2>' + comTable(ords);
   return h;
 }
 function payTable(pays) {
-  if (!pays.length) return '<div class="empty">ما في دفعات.</div>';
-  return '<div class="box scroll"><table><thead><tr><th>التاريخ</th><th>الطلبية</th><th>المبلغ</th><th>مين دفع</th><th></th></tr></thead><tbody>' + pays.slice().reverse().map(function (p) {
-    return '<tr data-act="item" data-k="payments" data-id="' + p.id + '" style="cursor:pointer"><td class="muted">' + esc(d10(p.date)) + '</td><td>#' + esc(p.order) + ' · ' + esc(clientOfOrder(p.order)) + '</td><td>' + money(p.amount) + '</td><td class="lbl">' + esc(p.payer) + '</td><td>' + (attsFor('دفعة', p.id).length ? '📎' : '') + '</td></tr>';
+  if (!pays.length) return '<div class="empty">No payments.</div>';
+  return '<div class="box scroll"><table><thead><tr><th>Date</th><th>Order</th><th>Amount</th><th>Paid by</th><th></th></tr></thead><tbody>' + pays.slice().reverse().map(function (p) {
+    return '<tr data-act="item" data-k="payments" data-id="' + p.id + '" style="cursor:pointer"><td class="muted">' + esc(d10(p.date)) + '</td><td>#' + esc(p.order) + ' · ' + esc(clientOfOrder(p.order)) + '</td><td>' + money(p.amount) + '</td><td class="lbl">' + esc(p.payer) + '</td><td>' + (attsFor('Payment', p.id).length ? '📎' : '') + '</td></tr>';
   }).join('') + '</tbody></table></div>';
 }
 function comTable(ords) {
   ords = ords.filter(function (o) { return calc(o).mc > 0; });
-  if (!ords.length) return '<div class="empty">ما في عمولة إلك على هالطلبيات.</div>';
-  return '<div class="box scroll"><table><thead><tr><th>الطلبية</th><th>عمولتي</th><th>مدفوع من الزبون</th><th>مستحقة لهلأ</th><th>وصلني</th><th>باقي مستحق</th></tr></thead><tbody>' + ords.map(function (o) {
+  if (!ords.length) return '<div class="empty">No commission for you on these orders.</div>';
+  return '<div class="box scroll"><table><thead><tr><th>Order</th><th>My commission</th><th>Paid by client</th><th>Due so far</th><th>Received</th><th>Remaining due</th></tr></thead><tbody>' + ords.map(function (o) {
     var c = calc(o);
     return '<tr data-act="item" data-k="orders" data-id="' + o.id + '" style="cursor:pointer"><td>#' + esc(o.id) + ' · ' + esc(o.client) + '</td><td>' + money(c.mc) + '</td><td>' + Math.round(c.pct * 100) + '%</td><td>' + money(c.due) + '</td><td>' + money(c.recv) + '</td><td style="' + (c.mRem > 0.01 ? 'color:var(--red);font-weight:500' : '') + '">' + money(c.mRem) + '</td></tr>';
   }).join('') + '</tbody></table></div>';
 }
 
-/* ---------- الطلبات / الطلبيات / الشحنات / الأسعار ---------- */
+/* ---------- Requests / Orders / Shipments / Prices ---------- */
 EXT.render.requests = function () {
   var all = rows('requests'), list = S.reqAll ? all : all.filter(reqOpen);
-  return '<div class="row between"><h2>الطلبات <span class="cnt">' + list.length + '</span></h2><div class="row"><button class="pill' + (S.reqAll ? ' on' : '') + '" data-act="reqall">' + (S.reqAll ? 'كلها' : 'المفتوحة بس') + '</button><button class="btn" data-act="newrow" data-k="requests">+ طلب</button></div></div>' +
-    grid(list.slice().sort(function (a, b) { return needsAction('requests', b) - needsAction('requests', a); }), reqCard, 'ما في طلبات مفتوحة.');
+  return '<div class="row between"><h2>Requests <span class="cnt">' + list.length + '</span></h2><div class="row"><button class="pill' + (S.reqAll ? ' on' : '') + '" data-act="reqall">' + (S.reqAll ? 'All' : 'Open only') + '</button><button class="btn" data-act="newrow" data-k="requests">+ Request</button></div></div>' +
+    grid(list.slice().sort(function (a, b) { return needsAction('requests', b) - needsAction('requests', a); }), reqCard, 'No open requests.');
 };
 EXT.render.orders = function () {
   var all = rows('orders'), list = S.ordAll ? all : all.filter(ordOpen);
-  return '<div class="row between"><h2>الطلبيات <span class="cnt">' + list.length + '</span></h2><div class="row"><button class="pill' + (S.ordAll ? ' on' : '') + '" data-act="ordall">' + (S.ordAll ? 'كلها' : 'الشغّالة بس') + '</button><button class="btn" data-act="newrow" data-k="orders">+ طلبية</button></div></div>' +
-    grid(list.slice().sort(function (a, b) { return needsAction('orders', b) - needsAction('orders', a); }), ordCard, 'ما في طلبيات شغّالة.') +
-    '<div class="row between"><h2>الدفعات</h2><button class="btn ghost" data-act="newrow" data-k="payments">+ دفعة</button></div>' + payTable(rows('payments'));
+  return '<div class="row between"><h2>Orders <span class="cnt">' + list.length + '</span></h2><div class="row"><button class="pill' + (S.ordAll ? ' on' : '') + '" data-act="ordall">' + (S.ordAll ? 'All' : 'Active only') + '</button><button class="btn" data-act="newrow" data-k="orders">+ Order</button></div></div>' +
+    grid(list.slice().sort(function (a, b) { return needsAction('orders', b) - needsAction('orders', a); }), ordCard, 'No active orders.') +
+    '<div class="row between"><h2>Payments</h2><button class="btn ghost" data-act="newrow" data-k="payments">+ Payment</button></div>' + payTable(rows('payments'));
 };
 EXT.render.shipments = function () {
   var list = rows('shipments').slice().reverse();
-  return '<div class="row between"><h2>الشحنات <span class="cnt">' + list.length + '</span></h2><button class="btn" data-act="newrow" data-k="shipments">+ شحنة</button></div>' + grid(list, shpCard, 'ما في شحنات.');
+  return '<div class="row between"><h2>Shipments <span class="cnt">' + list.length + '</span></h2><button class="btn" data-act="newrow" data-k="shipments">+ Shipment</button></div>' + grid(list, shpCard, 'No shipments.');
 };
 EXT.render.prices = function () {
   var list = rows('prices').slice().reverse();
-  return '<div class="row between"><h2>سجل الأسعار <span class="cnt">' + list.length + '</span></h2><button class="btn" data-act="newrow" data-k="prices">+ سعر</button></div>' +
-    (list.length ? '<div class="box scroll"><table><thead><tr><th>المنتج</th><th>المصنع</th><th>السعر</th><th>أقل كمية</th><th>التاريخ</th><th>الطلبية</th></tr></thead><tbody>' + list.map(function (p) {
+  return '<div class="row between"><h2>Price log <span class="cnt">' + list.length + '</span></h2><button class="btn" data-act="newrow" data-k="prices">+ Price</button></div>' +
+    (list.length ? '<div class="box scroll"><table><thead><tr><th>Product</th><th>Factory</th><th>Price</th><th>Min. quantity</th><th>Date</th><th>Order</th></tr></thead><tbody>' + list.map(function (p) {
       return '<tr data-act="item" data-k="prices" data-id="' + p.id + '" style="cursor:pointer"><td style="font-weight:500">' + esc(p.product) + '</td><td>' + esc(p.factory) + '</td><td>' + (p.price !== '' ? money(p.price) : '—') + '</td><td>' + esc(p.moq) + '</td><td class="muted">' + esc(d10(p.date)) + '</td><td class="lbl">' + (p.order ? '#' + esc(p.order) : '') + '</td></tr>';
-    }).join('') + '</tbody></table></div>' : '<div class="empty">لسا ما في أسعار مسجّلة.</div>');
+    }).join('') + '</tbody></table></div>' : '<div class="empty">No prices recorded yet.</div>');
 };
 EXT.render.commission = function () {
-  if (S.me !== BOSS) return '<div class="empty">هاد القسم لمعن بس.</div>';
+  if (S.me !== BOSS) return '<div class="empty">This section is for Maen only.</div>';
   var ords = rows('orders'), t = ords.reduce(function (s, o) { var c = calc(o); s.mc += c.mc; s.due += c.due; s.recv += c.recv; return s; }, { mc: 0, due: 0, recv: 0 });
-  var h = '<h2>عمولتي</h2><div class="stats"><div class="stat"><div class="n">' + money(t.mc) + '</div><div class="l">كل عمولتي</div></div><div class="stat amber"><div class="n">' + money(t.due) + '</div><div class="l">مستحقة لهلأ (حسب دفعات الزباين)</div></div><div class="stat green"><div class="n">' + money(t.recv) + '</div><div class="l">وصلني من سلام</div></div><div class="stat ' + (t.due - t.recv > 0.01 ? 'red' : '') + '"><div class="n">' + money(t.due - t.recv) + '</div><div class="l">باقي مستحق</div></div></div>';
-  h += '<div class="row between"><h2>حسب الطلبية</h2><button class="btn" data-act="newrow" data-k="maenCom">+ وصلني مبلغ</button></div>' + comTable(ords);
+  var h = '<h2>My commission</h2><div class="stats"><div class="stat"><div class="n">' + money(t.mc) + '</div><div class="l">Total commission</div></div><div class="stat amber"><div class="n">' + money(t.due) + '</div><div class="l">Due so far (based on client payments)</div></div><div class="stat green"><div class="n">' + money(t.recv) + '</div><div class="l">Received from Salam</div></div><div class="stat ' + (t.due - t.recv > 0.01 ? 'red' : '') + '"><div class="n">' + money(t.due - t.recv) + '</div><div class="l">Remaining due</div></div></div>';
+  h += '<div class="row between"><h2>By order</h2><button class="btn" data-act="newrow" data-k="maenCom">+ Amount received</button></div>' + comTable(ords);
   var got = rows('maenCom').slice().reverse();
-  h += '<h2>المبالغ اللي وصلتني</h2>' + (got.length ? '<div class="box scroll"><table><thead><tr><th>التاريخ</th><th>الطلبية</th><th>المبلغ</th><th>ملاحظات</th></tr></thead><tbody>' + got.map(function (m) {
+  h += '<h2>Amounts received</h2>' + (got.length ? '<div class="box scroll"><table><thead><tr><th>Date</th><th>Order</th><th>Amount</th><th>Notes</th></tr></thead><tbody>' + got.map(function (m) {
     return '<tr data-act="item" data-k="maenCom" data-id="' + m.id + '" style="cursor:pointer"><td class="muted">' + esc(d10(m.date)) + '</td><td>#' + esc(m.order) + ' · ' + esc(clientOfOrder(m.order)) + '</td><td>' + money(m.amount) + '</td><td class="lbl">' + esc(m.notes) + '</td></tr>';
-  }).join('') + '</tbody></table></div>' : '<div class="empty">لسا ما سجّلت إشي.</div>');
+  }).join('') + '</tbody></table></div>' : '<div class="empty">Nothing recorded yet.</div>');
   return h;
 };
 
-/* ---------- نافذة العنصر (إضافة وتعديل) ---------- */
+/* ---------- Item dialog (add and edit) ---------- */
 var FIELDS = {
-  clients: [['name', 'الاسم', 'text'], ['type', 'النوع', 'sel', CL_TYPES], ['contact', 'المسؤول', 'text'], ['phone', 'الرقم', 'text'], ['salamPct', 'عمولة سلام ٪', 'num'], ['maenPct', 'عمولة معن ٪', 'num'], ['notes', 'ملاحظات', 'area']],
-  requests: [['client', 'الزبون', 'client'], ['date', 'التاريخ', 'date'], ['what', 'شو المطلوب', 'area'], ['status', 'الحالة', 'sel', REQ_ST], ['ball', 'الكرة عند مين', 'sel', BALL], ['notes', 'ملاحظات', 'area']],
-  orders: [['client', 'الزبون', 'client'], ['request', 'الطلب المرتبط', 'req'], ['date', 'تاريخ الطلبية', 'date'], ['goods', 'قيمة البضاعة USD', 'num'], ['ship', 'تكلفة الشحن USD', 'num'], ['terms', 'شروط الدفع', 'text'], ['credit', 'مدة الكريدت (أيام)', 'num'], ['eta', 'موعد التسليم المتوقع', 'date'], ['status', 'الحالة', 'sel', ORD_ST], ['ball', 'الكرة عند مين', 'sel', BALL], ['shipment', 'الشحنة المرتبطة', 'shp'], ['notes', 'ملاحظات', 'area']],
-  payments: [['order', 'الطلبية', 'ord'], ['date', 'التاريخ', 'date'], ['amount', 'المبلغ USD', 'num'], ['payer', 'مين دفع', 'text'], ['notes', 'ملاحظات', 'area']],
-  maenCom: [['order', 'الطلبية', 'ord'], ['amount', 'المبلغ الواصل من سلام USD', 'num'], ['date', 'التاريخ', 'date'], ['notes', 'ملاحظات', 'area']],
-  shipments: [['container', 'رقم الكونتينر', 'text'], ['carrier', 'شركة الشحن', 'text'], ['tracking', 'رقم التتبع', 'text'], ['sail', 'تاريخ الطلوع', 'date'], ['eta', 'تاريخ الوصول المتوقع', 'date'], ['orders', 'الطلبيات اللي فيها (أرقام)', 'text'], ['status', 'الحالة', 'sel', SHP_ST]],
-  prices: [['product', 'المنتج', 'text'], ['factory', 'المصنع', 'text'], ['price', 'السعر USD', 'num'], ['moq', 'أقل كمية', 'text'], ['date', 'التاريخ', 'date'], ['order', 'الطلبية المرتبطة', 'ord']]
+  clients: [['name', 'Name', 'text'], ['type', 'Type', 'sel', CL_TYPES], ['contact', 'Contact', 'text'], ['phone', 'Phone', 'text'], ['salamPct', 'Salam commission %', 'num'], ['maenPct', 'Maen commission %', 'num'], ['notes', 'Notes', 'area']],
+  requests: [['client', 'Client', 'client'], ['date', 'Date', 'date'], ['what', 'What is requested', 'area'], ['status', 'Status', 'sel', REQ_ST], ['ball', 'Ball with', 'sel', BALL], ['notes', 'Notes', 'area']],
+  orders: [['client', 'Client', 'client'], ['request', 'Linked request', 'req'], ['date', 'Order date', 'date'], ['goods', 'Goods value USD', 'num'], ['ship', 'Shipping cost USD', 'num'], ['terms', 'Payment terms', 'text'], ['credit', 'Credit period (days)', 'num'], ['eta', 'Expected delivery date', 'date'], ['status', 'Status', 'sel', ORD_ST], ['ball', 'Ball with', 'sel', BALL], ['shipment', 'Linked shipment', 'shp'], ['notes', 'Notes', 'area']],
+  payments: [['order', 'Order', 'ord'], ['date', 'Date', 'date'], ['amount', 'Amount USD', 'num'], ['payer', 'Paid by', 'text'], ['notes', 'Notes', 'area']],
+  maenCom: [['order', 'Order', 'ord'], ['amount', 'Amount received from Salam USD', 'num'], ['date', 'Date', 'date'], ['notes', 'Notes', 'area']],
+  shipments: [['container', 'Container number', 'text'], ['carrier', 'Shipping company', 'text'], ['tracking', 'Tracking number', 'text'], ['sail', 'Sailing date', 'date'], ['eta', 'Expected arrival date', 'date'], ['orders', 'Orders included (numbers)', 'text'], ['status', 'Status', 'sel', SHP_ST]],
+  prices: [['product', 'Product', 'text'], ['factory', 'Factory', 'text'], ['price', 'Price USD', 'num'], ['moq', 'Min. quantity', 'text'], ['date', 'Date', 'date'], ['order', 'Linked order', 'ord']]
 };
 function fieldHtml(f, v) {
   var id = 'x_' + f[0], full = f[2] === 'area' ? ' style="grid-column:1/-1"' : '', inp;
@@ -347,21 +347,21 @@ function openItem(k, id, preset, keep) {
   if (id && !r) { closeModal(); return; }
   var base = r || preset || {};
   S.open = r ? { kind: 'row', k: k, id: String(id) } : null;
-  var title = r ? NAMES[k] + ' #' + esc(r.id) + (r.client ? ' · ' + esc(r.client) : r.name ? ' · ' + esc(r.name) : '') : NAMES[k] + ' جديد';
+  var title = r ? NAMES[k] + ' #' + esc(r.id) + (r.client ? ' · ' + esc(r.client) : r.name ? ' · ' + esc(r.name) : '') : 'New ' + NAMES[k];
   var h = mhead(title) + '<div class="mbody">';
-  if (r && (k === 'requests' || k === 'orders')) { var al = alertsOf(k, r); h += al.map(function (x) { return '<div class="alert">⚠ ' + esc(x) + '</div>'; }).join(''); if (myBall(k, r)) h += '<div class="alert" style="background:var(--greenbg);color:var(--green)">● الكرة عندك</div>'; }
+  if (r && (k === 'requests' || k === 'orders')) { var al = alertsOf(k, r); h += al.map(function (x) { return '<div class="alert">⚠ ' + esc(x) + '</div>'; }).join(''); if (myBall(k, r)) h += '<div class="alert" style="background:var(--greenbg);color:var(--green)">● Ball is with you</div>'; }
   if (r && k === 'orders') h += orderSummary(r);
   h += '<div class="fields">' + FIELDS[k].map(function (f) { return fieldHtml(f, base[f[0]]); }).join('') + '</div>';
-  h += '<button class="btn" data-act="' + (r ? 'saverow' : 'addrow') + '" data-k="' + k + '" data-id="' + (r ? r.id : '') + '" style="width:100%">' + (r ? 'احفظ' : 'زيد') + '</button>';
-  if (r && REF[k]) h += '<div class="box"><h3>الملفات</h3>' + attBar(REF[k], r.id, true) + '</div>';
+  h += '<button class="btn" data-act="' + (r ? 'saverow' : 'addrow') + '" data-k="' + k + '" data-id="' + (r ? r.id : '') + '" style="width:100%">' + (r ? 'Save' : 'Add') + '</button>';
+  if (r && REF[k]) h += '<div class="box"><h3>Files</h3>' + attBar(REF[k], r.id, true) + '</div>';
   if (r && k === 'orders') h += qcBox(r) + orderPays(r);
   if (r && (k === 'requests' || k === 'orders')) {
     var ns = notesFor(REF[k], r.id);
-    h += '<div class="box"><h3>الملاحظات <span class="cnt">' + ns.length + '</span></h3>' + ns.map(function (n) { return '<div style="border-top:1px solid var(--soft);padding:6px 0"><div class="lbl">' + esc(n.by) + ' · ' + esc(n.time) + '</div><div style="white-space:pre-wrap">' + esc(n.text) + '</div></div>'; }).join('') +
-      '<div class="addrow"><input class="fld" id="x_note" placeholder="اكتب ملاحظة…"><button class="btn ghost" data-act="addnote" data-k="' + k + '" data-id="' + r.id + '">زيد</button></div></div>';
+    h += '<div class="box"><h3>Notes <span class="cnt">' + ns.length + '</span></h3>' + ns.map(function (n) { return '<div style="border-top:1px solid var(--soft);padding:6px 0"><div class="lbl">' + esc(n.by) + ' · ' + esc(n.time) + '</div><div style="white-space:pre-wrap">' + esc(n.text) + '</div></div>'; }).join('') +
+      '<div class="addrow"><input class="fld" id="x_note" placeholder="Write a note…"><button class="btn ghost" data-act="addnote" data-k="' + k + '" data-id="' + r.id + '">Add</button></div></div>';
   }
-  if (r && k === 'requests' && r.status !== 'صار طلبية') h += '<button class="btn ghost" data-act="newrow" data-k="orders" data-v="' + esc(r.client) + '" data-req="' + r.id + '">حوّله لطلبية</button>';
-  if (r && r.edited) h += '<div class="lbl">آخر تعديل ' + esc(r.edited) + (r.by ? ' (' + esc(r.by) + ')' : '') + '</div>';
+  if (r && k === 'requests' && r.status !== 'Became order') h += '<button class="btn ghost" data-act="newrow" data-k="orders" data-v="' + esc(r.client) + '" data-req="' + r.id + '">Convert to order</button>';
+  if (r && r.edited) h += '<div class="lbl">Last edited ' + esc(r.edited) + (r.by ? ' (' + esc(r.by) + ')' : '') + '</div>';
   h += '</div>';
   var scroll = keep ? document.getElementById('modal').scrollTop : 0;
   showModal(h);
@@ -371,28 +371,28 @@ EXT.reopen = function (o) { if (o.kind === 'row') openItem(o.k, o.id, null, true
 
 function orderSummary(o) {
   var c = calc(o);
-  var h = '<div class="stats"><div class="stat"><div class="n">' + money(c.total) + '</div><div class="l">المجموع الكلي</div></div><div class="stat green"><div class="n">' + money(c.paid) + '</div><div class="l">مدفوع · ' + Math.round(c.pct * 100) + '%</div></div><div class="stat ' + (c.rem > 0.01 ? 'amber' : '') + '"><div class="n">' + money(c.rem) + '</div><div class="l">باقي' + (c.payBy ? ' · مستحق ' + esc(fmtDate(c.payBy)) : '') + '</div></div></div>';
-  h += '<div class="lbl">البضاعة ' + money(c.goods) + ' + الشحن ' + money(c.ship) + ' + عمولة سلام ' + money(c.sc) + (c.mc ? ' + عمولة معن ' + money(c.mc) : '') + '</div>';
-  if (S.me === BOSS && c.mc) h += '<div class="box" style="background:var(--bluebg);border-color:#C9D8EE"><h3>عمولتي من هالطلبية</h3><div class="meta"><span class="tag">الكل ' + money(c.mc) + '</span><span class="tag t-amber">مستحقة ' + money(c.due) + '</span><span class="tag t-green">وصلني ' + money(c.recv) + '</span><span class="tag ' + (c.mRem > 0.01 ? 't-red' : '') + '">باقي ' + money(c.mRem) + '</span></div><div class="addrow"><button class="btn ghost" data-act="newrow" data-k="maenCom" data-ord="' + o.id + '">+ وصلني مبلغ</button></div></div>';
+  var h = '<div class="stats"><div class="stat"><div class="n">' + money(c.total) + '</div><div class="l">Grand total</div></div><div class="stat green"><div class="n">' + money(c.paid) + '</div><div class="l">Paid · ' + Math.round(c.pct * 100) + '%</div></div><div class="stat ' + (c.rem > 0.01 ? 'amber' : '') + '"><div class="n">' + money(c.rem) + '</div><div class="l">Remaining' + (c.payBy ? ' · due ' + esc(fmtDate(c.payBy)) : '') + '</div></div></div>';
+  h += '<div class="lbl">Goods ' + money(c.goods) + ' + Shipping ' + money(c.ship) + ' + Salam commission ' + money(c.sc) + (c.mc ? ' + Maen commission ' + money(c.mc) : '') + '</div>';
+  if (S.me === BOSS && c.mc) h += '<div class="box" style="background:var(--bluebg);border-color:#C9D8EE"><h3>My commission on this order</h3><div class="meta"><span class="tag">Total ' + money(c.mc) + '</span><span class="tag t-amber">Due ' + money(c.due) + '</span><span class="tag t-green">Received ' + money(c.recv) + '</span><span class="tag ' + (c.mRem > 0.01 ? 't-red' : '') + '">Remaining ' + money(c.mRem) + '</span></div><div class="addrow"><button class="btn ghost" data-act="newrow" data-k="maenCom" data-ord="' + o.id + '">+ Amount received</button></div></div>';
   return h;
 }
 function qcBox(o) {
-  var photos = attsFor('فحص جودة', o.id);
-  var h = '<div class="box"><h3><span>فحص الجودة</span>' + (o.qc ? '<span class="tag t-green">✓ ' + esc(o.qc) + '</span>' : '<span class="tag t-amber">لسا ما في موافقة</span>') + '</h3>';
-  h += attBar('فحص جودة', o.id, true);
-  if (!o.qc && photos.length && S.me === BOSS) h += '<button class="btn ok" data-act="approveqc" data-id="' + o.id + '" style="width:100%;margin-top:10px">✓ موافق على الجودة، يشحنوا</button>';
-  else if (!o.qc && !photos.length) h += '<div class="lbl" style="margin-top:6px">سلام بيرفع صور الفحص هون، وبعدين معن بيوافق بكبسة.</div>';
-  else if (!o.qc) h += '<div class="lbl" style="margin-top:6px">الصور جاهزة، بانتظار موافقة معن.</div>';
-  if (!o.qc && (o.status === 'شحن' || o.status === 'وصل')) h += '<div class="alert" style="margin-top:8px">⚠ الطلبية انشحنت بدون موافقة على الفحص</div>';
+  var photos = attsFor('Quality check', o.id);
+  var h = '<div class="box"><h3><span>Quality check</span>' + (o.qc ? '<span class="tag t-green">✓ ' + esc(o.qc) + '</span>' : '<span class="tag t-amber">No approval yet</span>') + '</h3>';
+  h += attBar('Quality check', o.id, true);
+  if (!o.qc && photos.length && S.me === BOSS) h += '<button class="btn ok" data-act="approveqc" data-id="' + o.id + '" style="width:100%;margin-top:10px">✓ Quality approved, ship it</button>';
+  else if (!o.qc && !photos.length) h += '<div class="lbl" style="margin-top:6px">Salam uploads the inspection photos here, then Maen approves with one click.</div>';
+  else if (!o.qc) h += '<div class="lbl" style="margin-top:6px">Photos are ready, waiting for Maen’s approval.</div>';
+  if (!o.qc && (o.status === 'Shipping' || o.status === 'Arrived')) h += '<div class="alert" style="margin-top:8px">⚠ The order was shipped without inspection approval</div>';
   return h + '</div>';
 }
 function orderPays(o) {
   var ps = rows('payments').filter(function (p) { return String(p.order) === String(o.id); });
-  return '<div class="box"><h3><span>الدفعات</span><button class="btn ghost" data-act="newrow" data-k="payments" data-ord="' + o.id + '" style="min-height:34px">+ دفعة</button></h3>' +
-    (ps.length ? ps.map(function (p) { return '<div class="row between" style="border-top:1px solid var(--soft);padding:6px 0;cursor:pointer" data-act="item" data-k="payments" data-id="' + p.id + '"><span>' + money(p.amount) + ' <span class="lbl">· ' + esc(p.payer) + '</span></span><span class="lbl">' + esc(d10(p.date)) + (attsFor('دفعة', p.id).length ? ' 📎' : '') + '</span></div>'; }).join('') : '<div class="lbl">ما في دفعات لهلأ.</div>') + '</div>';
+  return '<div class="box"><h3><span>Payments</span><button class="btn ghost" data-act="newrow" data-k="payments" data-ord="' + o.id + '" style="min-height:34px">+ Payment</button></h3>' +
+    (ps.length ? ps.map(function (p) { return '<div class="row between" style="border-top:1px solid var(--soft);padding:6px 0;cursor:pointer" data-act="item" data-k="payments" data-id="' + p.id + '"><span>' + money(p.amount) + ' <span class="lbl">· ' + esc(p.payer) + '</span></span><span class="lbl">' + esc(d10(p.date)) + (attsFor('Payment', p.id).length ? ' 📎' : '') + '</span></div>'; }).join('') : '<div class="lbl">No payments yet.</div>') + '</div>';
 }
 
-/* ---------- الأحداث ---------- */
+/* ---------- Events ---------- */
 EXT.act.client = function (b, id, v) { S.client = v || null; S.tab = 'clients'; render(); window.scrollTo(0, 0); };
 EXT.act.reqall = function () { S.reqAll = !S.reqAll; render(); };
 EXT.act.ordall = function () { S.ordAll = !S.ordAll; render(); };
@@ -403,33 +403,33 @@ EXT.act.newrow = function (b, id, v) {
   if (!v && S.tab === 'clients' && S.client && (k === 'requests' || k === 'orders')) p.client = S.client;
   if (b.getAttribute('data-req')) p.request = b.getAttribute('data-req');
   if (b.getAttribute('data-ord')) p.order = b.getAttribute('data-ord');
-  if (k === 'clients') { p.type = 'محوّل من معن'; p.salamPct = 5; p.maenPct = 5; }
+  if (k === 'clients') { p.type = 'Referred by Maen'; p.salamPct = 5; p.maenPct = 5; }
   if (k === 'payments' && p.order) p.payer = clientOfOrder(p.order);
   p.date = today();
-  if (k === 'requests' || k === 'orders') p.ball = 'سلام';
+  if (k === 'requests' || k === 'orders') p.ball = 'Salam';
   openItem(k, null, p);
 };
 EXT.act.addrow = function (b) {
   var k = b.getAttribute('data-k'), o = formVals(k);
-  if (k === 'clients' && !o.name) { toast('اكتب اسم الزبون'); return; }
-  if ((k === 'requests' || k === 'orders') && !o.client) { toast('اختار الزبون'); return; }
-  if ((k === 'payments' || k === 'maenCom') && (!o.order || !o.amount)) { toast('اختار الطلبية واكتب المبلغ'); return; }
-  closeModal(); call('addRow', [k, o, S.me], 'انضاف ✓');
+  if (k === 'clients' && !o.name) { toast('Enter the client name'); return; }
+  if ((k === 'requests' || k === 'orders') && !o.client) { toast('Choose the client'); return; }
+  if ((k === 'payments' || k === 'maenCom') && (!o.order || !o.amount)) { toast('Choose the order and enter the amount'); return; }
+  closeModal(); call('addRow', [k, o, S.me], 'Added ✓');
 };
-EXT.act.saverow = function (b) { var k = b.getAttribute('data-k'); call('saveRow', [k, b.getAttribute('data-id'), formVals(k), S.me], 'انحفظ ✓'); };
-EXT.act.approveqc = function (b, id) { call('approveQC', [id, S.me], 'تمت الموافقة ✓'); };
-EXT.act.addnote = function (b, id) { var t = val('x_note'); if (!t) return; call('addNote', [REF[b.getAttribute('data-k')], id, t, S.me], 'انضافت ✓'); };
+EXT.act.saverow = function (b) { var k = b.getAttribute('data-k'); call('saveRow', [k, b.getAttribute('data-id'), formVals(k), S.me], 'Saved ✓'); };
+EXT.act.approveqc = function (b, id) { call('approveQC', [id, S.me], 'Approved ✓'); };
+EXT.act.addnote = function (b, id) { var t = val('x_note'); if (!t) return; call('addNote', [REF[b.getAttribute('data-k')], id, t, S.me], 'Added ✓'); };
 EXT.fab = { clients: function () { EXT.act.newrow({ getAttribute: function (a) { return a === 'data-k' ? 'clients' : null; } }); },
   requests: function () { EXT.act.newrow({ getAttribute: function (a) { return a === 'data-k' ? 'requests' : null; } }); },
   orders: function () { EXT.act.newrow({ getAttribute: function (a) { return a === 'data-k' ? 'orders' : null; } }); },
   shipments: function () { EXT.act.newrow({ getAttribute: function (a) { return a === 'data-k' ? 'shipments' : null; } }); },
   prices: function () { EXT.act.newrow({ getAttribute: function (a) { return a === 'data-k' ? 'prices' : null; } }); },
   commission: function () { EXT.act.newrow({ getAttribute: function (a) { return a === 'data-k' ? 'maenCom' : null; } }); } };
-/* لما يتغيّر نوع الزبون، بتتعبّى النسب تلقائياً (وبتقدر تغيّرها) */
+/* When the client type changes, the percentages are filled in automatically (you can change them) */
 document.addEventListener('change', function (e) {
   if (e.target.id !== 'x_type') return;
   var s = document.getElementById('x_salamPct'), m = document.getElementById('x_maenPct');
-  if (s) s.value = 5; if (m) m.value = e.target.value === 'شركتي' ? 0 : 5;
+  if (s) s.value = 5; if (m) m.value = e.target.value === 'My company' ? 0 : 5;
 });
 </script>
 
@@ -437,25 +437,25 @@ document.addEventListener('change', function (e) {
 var S = { data: null, me: '', tab: 'home', who: 'all', stat: '', open: null, edit: null, showDone: false, thumbs: {}, conv: null, deciding: null };
 try { S.me = localStorage.getItem(CFG.store + '_me') || ''; var tb = localStorage.getItem(CFG.store + '_tab'); if (tb) S.tab = tb; } catch (e) {}
 
-var PRI = { 'عالية': 1, 'متوسطة': 2, 'منخفضة': 3 };
-var OPEN_ST = ['لازم نعملها', 'شغالين عليها', 'بانتظار حد'];
-var ST_TAG = { 'لازم نعملها': '', 'شغالين عليها': 't-blue', 'بانتظار حد': 't-amber', 'خلصت': 't-green', 'انلغت': '' };
-var ST_DOT = { 'لازم نعملها': '#B7791F', 'شغالين عليها': '#3E6FB0', 'بانتظار حد': '#8A6BB0', 'خلصت': '#2F7D4A', 'انلغت': '#9AA0A6' };
-var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-var BASE_TABS = [['home', 'الرئيسية'], ['tasks', 'المهام'], ['decisions', 'القرارات'], ['ideas', 'الأفكار'], ['files', 'المرفقات']];
+var PRI = { 'High': 1, 'Medium': 2, 'Low': 3 };
+var OPEN_ST = ['To do', 'In progress', 'Waiting'];
+var ST_TAG = { 'To do': '', 'In progress': 't-blue', 'Waiting': 't-amber', 'Done': 't-green', 'Cancelled': '' };
+var ST_DOT = { 'To do': '#B7791F', 'In progress': '#3E6FB0', 'Waiting': '#8A6BB0', 'Done': '#2F7D4A', 'Cancelled': '#9AA0A6' };
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var BASE_TABS = [['home', 'Home'], ['tasks', 'Tasks'], ['decisions', 'Decisions'], ['ideas', 'Ideas'], ['files', 'Attachments']];
 
-/* ---------- أدوات ---------- */
+/* ---------- Utilities ---------- */
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function today() { return S.data ? S.data.today : new Date().toISOString().slice(0, 10); }
 function d10(s) { return String(s || '').slice(0, 10); }
 function dd(a, b) { return Math.round((new Date(d10(a) + 'T12:00:00') - new Date(d10(b) + 'T12:00:00')) / 864e5); }
 function fmtDate(d) { if (!d) return ''; var p = d10(d).split('-'); return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1]; }
-function nDays(n) { return n === 1 ? 'يوم' : n === 2 ? 'يومين' : n + ' أيام'; }
+function nDays(n) { return n === 1 ? '1 day' : n + ' days'; }
 function ago(ts) {
   if (!ts) return '';
   var n = dd(today(), ts);
-  if (n <= 0) return 'اليوم'; if (n === 1) return 'أمس'; if (n === 2) return 'قبل يومين';
-  if (n < 7) return 'قبل ' + n + ' أيام'; if (n < 14) return 'قبل أسبوع'; return fmtDate(ts);
+  if (n <= 0) return 'Today'; if (n === 1) return 'Yesterday'; if (n === 2) return '2 days ago';
+  if (n < 7) return n + ' days ago'; if (n < 14) return 'A week ago'; return fmtDate(ts);
 }
 function money(n) { return '$' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
 function opts(list, sel) { return list.map(function (v) { var x = Array.isArray(v) ? v : [v, v || '—']; return '<option value="' + esc(x[0]) + '"' + (String(x[0]) === String(sel) ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join(''); }
@@ -463,7 +463,7 @@ function toast(t) { var el = document.getElementById('toast'); el.textContent = 
 function val(id) { var el = document.getElementById(id); return el ? String(el.value).trim() : ''; }
 function sync(t) { document.getElementById('sync').textContent = t; }
 
-/* ---------- الاتصال بالشيت ---------- */
+/* ---------- Sheet connection ---------- */
 var API_KEY = (function () {
   var m = location.hash.match(/k=([A-Za-z0-9]+)/), k = m ? m[1] : '';
   try { if (k) localStorage.setItem(CFG.store + '_key', k); else k = localStorage.getItem(CFG.store + '_key') || ''; } catch (e) {}
@@ -472,13 +472,13 @@ var API_KEY = (function () {
 function api(fn, args, ok, fail) {
   fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: API_KEY, fn: fn, args: args || [] }) })
     .then(function (r) { return r.json(); })
-    .then(function (res) { if (res && res.ok) ok(res.data); else fail(new Error(res && res.error || 'رد غير متوقع')); })
-    .catch(function (e) { fail(new Error('ما في اتصال: ' + (e && e.message || e))); });
+    .then(function (res) { if (res && res.ok) ok(res.data); else fail(new Error(res && res.error || 'Unexpected response')); })
+    .catch(function (e) { fail(new Error('No connection: ' + (e && e.message || e))); });
 }
 function call(fn, args, msg, after) {
-  sync('بيحفظ…');
-  api(fn, args, function (d) { setData(d); sync('محفوظ بالشيت ✓'); if (msg) toast(msg); if (after) after(d); },
-    function (e) { sync('صار خطأ بالحفظ'); toast('ما انحفظ: ' + (e && e.message || e)); load(); });
+  sync('Saving…');
+  api(fn, args, function (d) { setData(d); sync('Saved to sheet ✓'); if (msg) toast(msg); if (after) after(d); },
+    function (e) { sync('Error while saving'); toast('Not saved: ' + (e && e.message || e)); load(); });
 }
 function setData(d) {
   S.data = d;
@@ -489,21 +489,21 @@ function setData(d) {
   if (S.open) reopen();
 }
 function load() {
-  api('getData', [], function (d) { setData(d); sync('محدّث · ' + d.now.slice(11)); },
-    function (e) { if (S.data) { sync('ما قدرنا نحدّث'); return; } document.getElementById('app').innerHTML = '<div class="err">ما قدرنا نقرأ الشيت: ' + esc(e && e.message || e) + '</div>'; });
+  api('getData', [], function (d) { setData(d); sync('Updated · ' + d.now.slice(11)); },
+    function (e) { if (S.data) { sync('Could not update'); return; } document.getElementById('app').innerHTML = '<div class="err">Could not read the sheet: ' + esc(e && e.message || e) + '</div>'; });
 }
 
-/* ---------- المهام ---------- */
+/* ---------- Tasks ---------- */
 function isOpen(t) { return OPEN_ST.indexOf(t.status) >= 0 || !t.status; }
 function late(t) { return isOpen(t) && t.due && dd(t.due, today()) < 0; }
 function dueInfo(t) {
   if (!t.due) return null;
   var n = dd(t.due, today());
   if (!isOpen(t)) return { cls: '', txt: fmtDate(t.due) };
-  if (n < 0) return { cls: 't-red', txt: 'متأخرة ' + nDays(-n) };
-  if (n === 0) return { cls: 't-amber', txt: 'اليوم' };
-  if (n === 1) return { cls: 't-amber', txt: 'بكرا' };
-  if (n <= 7) return { cls: 't-blue', txt: 'باقي ' + nDays(n) };
+  if (n < 0) return { cls: 't-red', txt: 'Overdue by ' + nDays(-n) };
+  if (n === 0) return { cls: 't-amber', txt: 'Today' };
+  if (n === 1) return { cls: 't-amber', txt: 'Tomorrow' };
+  if (n <= 7) return { cls: 't-blue', txt: 'In ' + nDays(n) };
   return { cls: '', txt: fmtDate(t.due) };
 }
 function parseSubs(str) {
@@ -514,30 +514,30 @@ function parseSubs(str) {
 function joinSubs(list) { return list.map(function (s) { return (s.done ? '[x] ' : '[ ] ') + s.text; }).join('\n'); }
 function task(id) { return S.data.tasks.filter(function (t) { return String(t.id) === String(id); })[0]; }
 function sortTasks(a, b) { return (PRI[a.pri] || 2) - (PRI[b.pri] || 2) || (d10(a.due) || '9999').localeCompare(d10(b.due) || '9999'); }
-function needsMyDecision(t) { return isOpen(t) && t.needs === 'نعم' && t.decider === S.me; }
+function needsMyDecision(t) { return isOpen(t) && t.needs === 'Yes' && t.decider === S.me; }
 
 function taskCard(t) {
   var di = dueInfo(t), subs = parseSubs(t.subs), done = subs.filter(function (s) { return s.done; }).length;
   var th = t.image && S.thumbs[t.image] ? '<div class="thumb" style="background-image:url(\'' + S.thumbs[t.image] + '\')"></div>' : '';
   return '<div class="card' + (isOpen(t) ? '' : ' done') + (late(t) ? ' late' : '') + '" data-act="task" data-id="' + t.id + '">' + th +
-    '<div class="body"><div class="top"><span>#' + esc(t.id) + (t.phase ? ' · ' + esc(t.phase) : '') + '</span>' + (t.pri === 'عالية' ? '<span style="color:var(--red)">● عالية</span>' : '') + '</div>' +
+    '<div class="body"><div class="top"><span>#' + esc(t.id) + (t.phase ? ' · ' + esc(t.phase) : '') + '</span>' + (t.pri === 'High' ? '<span style="color:var(--red)">● High</span>' : '') + '</div>' +
     '<div class="t">' + esc(t.title) + '</div>' +
-    (t.next && isOpen(t) ? '<div class="lbl">الجاية: ' + esc(t.next) + '</div>' : '') +
+    (t.next && isOpen(t) ? '<div class="lbl">Next: ' + esc(t.next) + '</div>' : '') +
     '<div class="meta">' + (di ? '<span class="tag ' + di.cls + '">' + esc(di.txt) + '</span>' : '') +
-    '<span class="tag ' + (ST_TAG[t.status] || '') + '">' + esc(t.status || 'لازم نعملها') + '</span>' +
+    '<span class="tag ' + (ST_TAG[t.status] || '') + '">' + esc(t.status || 'To do') + '</span>' +
     (t.owner ? '<span class="tag">' + esc(t.owner) + '</span>' : '') +
-    (t.needs === 'نعم' && isOpen(t) ? '<span class="tag t-amber">قرار عند ' + esc(t.decider) + '</span>' : '') +
+    (t.needs === 'Yes' && isOpen(t) ? '<span class="tag t-amber">Decision with ' + esc(t.decider) + '</span>' : '') +
     (t.repeat ? '<span class="tag">↻ ' + esc(t.repeat) + '</span>' : '') +
-    (attsFor('مهمة', t.id).length ? '<span class="tag">📎 ' + attsFor('مهمة', t.id).length + '</span>' : '') + '</div>' +
-    (subs.length ? '<div class="lbl">خطوات ' + done + '/' + subs.length + '</div><div class="prog"><i style="width:' + Math.round(done / subs.length * 100) + '%"></i></div>' : '') +
+    (attsFor('Task', t.id).length ? '<span class="tag">📎 ' + attsFor('Task', t.id).length + '</span>' : '') + '</div>' +
+    (subs.length ? '<div class="lbl">Steps ' + done + '/' + subs.length + '</div><div class="prog"><i style="width:' + Math.round(done / subs.length * 100) + '%"></i></div>' : '') +
     '</div></div>';
 }
 
-/* ---------- العرض ---------- */
+/* ---------- View ---------- */
 function tabsList() { return BASE_TABS.slice(0, 1).concat(typeof EXT.tabs === 'function' ? EXT.tabs() : EXT.tabs, BASE_TABS.slice(1)); }
 function render() {
   var d = S.data; if (!d) return;
-  document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">أنا:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('');
+  document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">I am:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('');
   var tabs = tabsList();
   if (!tabs.some(function (t) { return t[0] === S.tab; })) S.tab = 'home';
   document.getElementById('tabs').innerHTML = tabs.map(function (t) {
@@ -558,105 +558,105 @@ function home() {
   var d = S.data, all = d.tasks, open = all.filter(isOpen);
   var myDecs = open.filter(needsMyDecision);
   var mine = open.filter(function (t) { return t.owner === S.me; }).sort(function (a, b) { return (late(b) - late(a)) || sortTasks(a, b); });
-  var h = '<section class="hero"><div class="row between"><h1>المطلوب منك يا ' + esc(S.me) + '</h1><span style="font-size:13px;opacity:.9">' + myDecs.length + ' قرار · ' + mine.length + ' مهمة</span></div>';
+  var h = '<section class="hero"><div class="row between"><h1>Needed from you, ' + esc(S.me) + '</h1><span style="font-size:13px;opacity:.9">' + myDecs.length + ' decisions · ' + mine.length + ' tasks</span></div>';
   var extHome = EXT.home ? EXT.home() : '';
   h += extHome;
   h += myDecs.map(function (t) {
-    return '<div class="item" data-act="task" data-id="' + t.id + '"><div class="row"><span class="tag t-amber">قرار مطلوب</span>' + (t.since ? '<span class="lbl">من ' + esc(ago(t.since)) + '</span>' : '') + '</div><div style="font-weight:500">' + esc(t.q || t.title) + '</div><div class="lbl">المهمة: ' + esc(t.title) + '</div></div>';
+    return '<div class="item" data-act="task" data-id="' + t.id + '"><div class="row"><span class="tag t-amber">Decision needed</span>' + (t.since ? '<span class="lbl">asked ' + esc(ago(t.since)) + '</span>' : '') + '</div><div style="font-weight:500">' + esc(t.q || t.title) + '</div><div class="lbl">Task: ' + esc(t.title) + '</div></div>';
   }).join('');
   h += mine.slice(0, 6).map(function (t) {
     var di = dueInfo(t);
-    return '<div class="item" data-act="task" data-id="' + t.id + '"><div class="row"><span class="tag ' + (ST_TAG[t.status] || '') + '">' + esc(t.status) + '</span>' + (di ? '<span class="tag ' + di.cls + '">' + esc(di.txt) + '</span>' : '') + '</div><div style="font-weight:500">' + esc(t.title) + '</div>' + (t.next ? '<div class="lbl">الخطوة الجاية: ' + esc(t.next) + '</div>' : '') + '</div>';
+    return '<div class="item" data-act="task" data-id="' + t.id + '"><div class="row"><span class="tag ' + (ST_TAG[t.status] || '') + '">' + esc(t.status) + '</span>' + (di ? '<span class="tag ' + di.cls + '">' + esc(di.txt) + '</span>' : '') + '</div><div style="font-weight:500">' + esc(t.title) + '</div>' + (t.next ? '<div class="lbl">Next step: ' + esc(t.next) + '</div>' : '') + '</div>';
   }).join('');
-  if (!myDecs.length && !mine.length && !extHome) h += '<div style="opacity:.9">ما في إشي مطلوب منك هلأ 👌</div>';
+  if (!myDecs.length && !mine.length && !extHome) h += '<div style="opacity:.9">Nothing needed from you right now 👌</div>';
   h += '</section>';
-  var weekDone = all.filter(function (t) { return t.status === 'خلصت' && t.doneAt && dd(today(), t.doneAt) <= 7; }).length;
-  var k = [['open', 'مهام مفتوحة', open.length, ''], ['late', 'متأخرة', open.filter(late).length, 'red'], ['wait', 'بانتظار حد', open.filter(function (t) { return t.status === 'بانتظار حد'; }).length, 'amber'], ['dec', 'بحاجة قرار', open.filter(function (t) { return t.needs === 'نعم'; }).length, 'amber'], ['done', 'خلصت هالأسبوع', weekDone, 'green']];
+  var weekDone = all.filter(function (t) { return t.status === 'Done' && t.doneAt && dd(today(), t.doneAt) <= 7; }).length;
+  var k = [['open', 'Open tasks', open.length, ''], ['late', 'Overdue', open.filter(late).length, 'red'], ['wait', 'Waiting', open.filter(function (t) { return t.status === 'Waiting'; }).length, 'amber'], ['dec', 'Needs a decision', open.filter(function (t) { return t.needs === 'Yes'; }).length, 'amber'], ['done', 'Done this week', weekDone, 'green']];
   h += '<div class="stats">' + k.map(function (x) { return '<button class="stat ' + x[3] + '" data-act="stat" data-v="' + x[0] + '"><div class="n">' + x[2] + '</div><div class="l">' + x[1] + '</div></button>'; }).join('') + '</div>';
-  h += '<div class="cols"><div class="box"><h3>شو الجديد</h3><div class="list">' + (d.log.length ? d.log.slice(0, 12).map(function (l) { return '<div><span>' + esc(l.text) + '</span><span class="muted" style="white-space:nowrap">' + esc(l.who) + ' · ' + esc(ago(l.when)) + '</span></div>'; }).join('') : '<div class="muted">لسا ما في إشي.</div>') + '</div></div>';
-  h += '<div class="box"><h3>أفكار للنقاش</h3>' + ideaForm() + d.ideas.filter(function (i) { return i.status === 'للنقاش'; }).slice(0, 5).map(ideaCard).join('') + '</div></div>';
+  h += '<div class="cols"><div class="box"><h3>What’s new</h3><div class="list">' + (d.log.length ? d.log.slice(0, 12).map(function (l) { return '<div><span>' + esc(l.text) + '</span><span class="muted" style="white-space:nowrap">' + esc(l.who) + ' · ' + esc(ago(l.when)) + '</span></div>'; }).join('') : '<div class="muted">Nothing yet.</div>') + '</div></div>';
+  h += '<div class="box"><h3>Ideas for discussion</h3>' + ideaForm() + d.ideas.filter(function (i) { return i.status === 'To discuss'; }).slice(0, 5).map(ideaCard).join('') + '</div></div>';
   return h;
 }
 
 function whoPills() {
-  return [['all', 'الكل']].concat(S.data.people.map(function (p) { return [p, p]; })).map(function (w) {
+  return [['all', 'All']].concat(S.data.people.map(function (p) { return [p, p]; })).map(function (w) {
     return '<button class="pill ' + (S.who === w[0] ? 'on' : '') + '" data-act="who" data-v="' + esc(w[0]) + '">' + esc(w[1]) + '</button>';
   }).join('');
 }
 function tasksTab() {
   var list = S.data.tasks.filter(function (t) { return S.who === 'all' || t.owner === S.who; });
-  var h = '<div class="row between"><h2>المهام</h2><div class="pills">' + whoPills() + '</div></div>';
+  var h = '<div class="row between"><h2>Tasks</h2><div class="pills">' + whoPills() + '</div></div>';
   if (S.stat) {
-    var names = { open: 'مهام مفتوحة', late: 'متأخرة', wait: 'بانتظار حد', dec: 'بحاجة قرار', done: 'خلصت هالأسبوع' };
-    var f = { open: isOpen, late: late, wait: function (t) { return isOpen(t) && t.status === 'بانتظار حد'; }, dec: function (t) { return isOpen(t) && t.needs === 'نعم'; }, done: function (t) { return t.status === 'خلصت' && t.doneAt && dd(today(), t.doneAt) <= 7; } }[S.stat];
+    var names = { open: 'Open tasks', late: 'Overdue', wait: 'Waiting', dec: 'Needs a decision', done: 'Done this week' };
+    var f = { open: isOpen, late: late, wait: function (t) { return isOpen(t) && t.status === 'Waiting'; }, dec: function (t) { return isOpen(t) && t.needs === 'Yes'; }, done: function (t) { return t.status === 'Done' && t.doneAt && dd(today(), t.doneAt) <= 7; } }[S.stat];
     var ls = list.filter(f).sort(sortTasks);
-    return h + '<div class="row"><span class="tag t-blue">' + names[S.stat] + '</span><button class="pill" data-act="stat" data-v="">✕ شيل الفلتر</button></div>' + (ls.length ? '<div class="grid">' + ls.map(taskCard).join('') + '</div>' : '<div class="empty">ما في شي هون 👌</div>');
+    return h + '<div class="row"><span class="tag t-blue">' + names[S.stat] + '</span><button class="pill" data-act="stat" data-v="">✕ Clear filter</button></div>' + (ls.length ? '<div class="grid">' + ls.map(taskCard).join('') + '</div>' : '<div class="empty">Nothing here 👌</div>');
   }
   h += '<div class="cols">' + OPEN_ST.map(function (st) {
-    var items = list.filter(function (t) { return (t.status || 'لازم نعملها') === st; }).sort(sortTasks);
-    return '<div class="col"><h2 style="font-size:15px"><span style="width:10px;height:10px;border-radius:50%;background:' + ST_DOT[st] + '"></span>' + st + ' <span class="cnt">' + items.length + '</span></h2>' + (items.length ? items.map(taskCard).join('') : '<div class="muted" style="padding:6px">فاضي</div>') + '</div>';
+    var items = list.filter(function (t) { return (t.status || 'To do') === st; }).sort(sortTasks);
+    return '<div class="col"><h2 style="font-size:15px"><span style="width:10px;height:10px;border-radius:50%;background:' + ST_DOT[st] + '"></span>' + st + ' <span class="cnt">' + items.length + '</span></h2>' + (items.length ? items.map(taskCard).join('') : '<div class="muted" style="padding:6px">Empty</div>') + '</div>';
   }).join('') + '</div>';
   var closed = list.filter(function (t) { return !isOpen(t); }).sort(function (a, b) { return d10(b.doneAt || b.edited).localeCompare(d10(a.doneAt || a.edited)); });
-  h += '<button class="pill" data-act="showdone">' + (S.showDone ? 'خبّي' : 'ورجيني') + ' اللي خلصت وانلغت <span class="cnt">' + closed.length + '</span></button>';
+  h += '<button class="pill" data-act="showdone">' + (S.showDone ? 'Hide' : 'Show') + ' completed and cancelled <span class="cnt">' + closed.length + '</span></button>';
   if (S.showDone && closed.length) h += '<div class="grid">' + closed.map(taskCard).join('') + '</div>';
   return h;
 }
 
 function decisionsTab() {
-  var pend = S.data.tasks.filter(function (t) { return isOpen(t) && t.needs === 'نعم'; });
-  var h = '<h2>قرارات معلّقة <span class="cnt">' + pend.length + '</span></h2>';
+  var pend = S.data.tasks.filter(function (t) { return isOpen(t) && t.needs === 'Yes'; });
+  var h = '<h2>Pending decisions <span class="cnt">' + pend.length + '</span></h2>';
   h += pend.length ? '<div class="grid">' + pend.map(function (t) {
     var mineDec = t.decider === S.me;
-    return '<div class="box' + (mineDec ? ' card ball' : '') + '" style="cursor:default"><div class="row"><span class="tag t-amber">عند ' + esc(t.decider || '—') + '</span>' + (t.since ? '<span class="lbl">من ' + esc(ago(t.since)) + '</span>' : '') + '</div><div style="font-weight:500;margin:6px 0">' + esc(t.q || '—') + '</div><div class="lbl" style="margin-bottom:8px">المهمة: ' + esc(t.title) + '</div>' +
-      (S.deciding === String(t.id) ? '<div class="addrow"><input class="fld" id="dec_ans" placeholder="شو قرّرت؟ (اختياري)"><button class="btn" data-act="decide" data-id="' + t.id + '">حفظ القرار</button><button class="btn ghost" data-act="deciding" data-id="">إلغاء</button></div>' : '<div class="row"><button class="btn" data-act="deciding" data-id="' + t.id + '">تم القرار</button><button class="btn ghost" data-act="task" data-id="' + t.id + '">افتح المهمة</button></div>') + '</div>';
-  }).join('') + '</div>' : '<div class="empty">ما في قرارات معلّقة.</div>';
-  h += '<div class="box"><h3>سجل القرارات</h3>' + (S.data.decisions.length ? S.data.decisions.map(function (d) {
-    return '<div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--soft)"><div class="muted">' + esc(d10(d.date)) + '</div><div><div>' + esc(d.text) + '</div><div class="lbl">قرّرها: ' + esc(d.by) + (d.task ? ' · المهمة: ' + esc(d.task) : '') + '</div>' + attBar('قرار', d.id, true) + '</div></div>';
-  }).join('') : '<div class="muted">لسا ما في قرارات.</div>') + '</div>';
+    return '<div class="box' + (mineDec ? ' card ball' : '') + '" style="cursor:default"><div class="row"><span class="tag t-amber">With ' + esc(t.decider || '—') + '</span>' + (t.since ? '<span class="lbl">asked ' + esc(ago(t.since)) + '</span>' : '') + '</div><div style="font-weight:500;margin:6px 0">' + esc(t.q || '—') + '</div><div class="lbl" style="margin-bottom:8px">Task: ' + esc(t.title) + '</div>' +
+      (S.deciding === String(t.id) ? '<div class="addrow"><input class="fld" id="dec_ans" placeholder="What did you decide? (optional)"><button class="btn" data-act="decide" data-id="' + t.id + '">Save decision</button><button class="btn ghost" data-act="deciding" data-id="">Cancel</button></div>' : '<div class="row"><button class="btn" data-act="deciding" data-id="' + t.id + '">Decision made</button><button class="btn ghost" data-act="task" data-id="' + t.id + '">Open task</button></div>') + '</div>';
+  }).join('') + '</div>' : '<div class="empty">No pending decisions.</div>';
+  h += '<div class="box"><h3>Decision log</h3>' + (S.data.decisions.length ? S.data.decisions.map(function (d) {
+    return '<div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--soft)"><div class="muted">' + esc(d10(d.date)) + '</div><div><div>' + esc(d.text) + '</div><div class="lbl">Decided by: ' + esc(d.by) + (d.task ? ' · Task: ' + esc(d.task) : '') + '</div>' + attBar('Decision', d.id, true) + '</div></div>';
+  }).join('') : '<div class="muted">No decisions yet.</div>') + '</div>';
   return h;
 }
 
-function ideaForm() { return '<div class="addrow" style="margin:0 0 8px"><input class="fld" id="idea_text" placeholder="عندك فكرة؟ اكتبها هون…"><button class="btn" data-act="addidea">أضف</button></div>'; }
+function ideaForm() { return '<div class="addrow" style="margin:0 0 8px"><input class="fld" id="idea_text" placeholder="Got an idea? Write it here…"><button class="btn" data-act="addidea">Add</button></div>'; }
 function ideaCard(i) {
-  var h = '<div style="border-top:1px solid var(--soft);padding:10px 0;display:flex;flex-direction:column;gap:6px"><div style="font-weight:500">' + esc(i.text) + '</div><div class="lbl">اقترحها ' + esc(i.by) + ' · ' + esc(ago(i.date)) + '</div>';
-  if (i.status !== 'للنقاش') return h + '<div><span class="tag">' + esc(i.status) + '</span></div></div>';
-  if (S.conv !== String(i.id)) return h + '<div class="row"><button class="btn ghost" data-act="conv" data-id="' + i.id + '">حوّلها لمهمة</button><button class="pill" data-act="drop" data-id="' + i.id + '">استبعدها</button></div></div>';
-  return h + '<div class="fields"><label class="f"><span>الأولوية</span><select class="fld" id="cv_pri">' + opts(['عالية', 'متوسطة', 'منخفضة'], 'متوسطة') + '</select></label><label class="f"><span>مين يمسكها</span><select class="fld" id="cv_owner">' + opts(S.data.people, S.me) + '</select></label></div><div class="row"><button class="btn" data-act="convyes" data-id="' + i.id + '">تأكيد</button><button class="pill" data-act="conv" data-id="">إلغاء</button></div></div>';
+  var h = '<div style="border-top:1px solid var(--soft);padding:10px 0;display:flex;flex-direction:column;gap:6px"><div style="font-weight:500">' + esc(i.text) + '</div><div class="lbl">Suggested by ' + esc(i.by) + ' · ' + esc(ago(i.date)) + '</div>';
+  if (i.status !== 'To discuss') return h + '<div><span class="tag">' + esc(i.status) + '</span></div></div>';
+  if (S.conv !== String(i.id)) return h + '<div class="row"><button class="btn ghost" data-act="conv" data-id="' + i.id + '">Convert to task</button><button class="pill" data-act="drop" data-id="' + i.id + '">Drop it</button></div></div>';
+  return h + '<div class="fields"><label class="f"><span>Priority</span><select class="fld" id="cv_pri">' + opts(['High', 'Medium', 'Low'], 'Medium') + '</select></label><label class="f"><span>Owner</span><select class="fld" id="cv_owner">' + opts(S.data.people, S.me) + '</select></label></div><div class="row"><button class="btn" data-act="convyes" data-id="' + i.id + '">Confirmation</button><button class="pill" data-act="conv" data-id="">Cancel</button></div></div>';
 }
 function ideasTab() {
   var ideas = S.data.ideas.slice().reverse();
-  return '<div class="box"><h3>الأفكار</h3>' + ideaForm() + (ideas.length ? ideas.map(ideaCard).join('') : '<div class="muted">لسا ما في أفكار.</div>') + '</div>';
+  return '<div class="box"><h3>Ideas</h3>' + ideaForm() + (ideas.length ? ideas.map(ideaCard).join('') : '<div class="muted">No ideas yet.</div>') + '</div>';
 }
 
-/* ---------- المرفقات ---------- */
+/* ---------- Attachments ---------- */
 function attsFor(type, id) { return (S.data.attachments || []).filter(function (a) { return a.refType === type && String(a.refId) === String(id); }); }
 function attBar(type, id, withUpload) {
   var list = attsFor(type, id);
   if (!list.length && !withUpload) return '';
   var h = list.map(function (a) { return '<button class="file" data-act="view" data-fid="' + esc(a.fileId) + '" title="' + esc(a.name) + '">' + (String(a.mime).indexOf('image') === 0 ? '🖼 ' : '📄 ') + esc(a.name) + '</button>'; }).join('');
-  if (withUpload) h += '<button class="file" style="border-style:dashed;background:transparent" data-act="upload" data-type="' + esc(type) + '" data-id="' + esc(id) + '">📎 إرفاق ملف</button>';
+  if (withUpload) h += '<button class="file" style="border-style:dashed;background:transparent" data-act="upload" data-type="' + esc(type) + '" data-id="' + esc(id) + '">📎 Attach file</button>';
   return '<div class="files" style="margin-top:6px">' + h + '</div>';
 }
 function refLabel(a) {
-  if (a.refType === 'مهمة') { var t = task(a.refId); return 'مهمة: ' + (t ? t.title : '#' + a.refId); }
-  if (a.refType === 'قرار') { var d = S.data.decisions.filter(function (x) { return String(x.id) === String(a.refId); })[0]; return 'قرار: ' + (d ? d.text : '#' + a.refId); }
+  if (a.refType === 'Task') { var t = task(a.refId); return 'Task: ' + (t ? t.title : '#' + a.refId); }
+  if (a.refType === 'Decision') { var d = S.data.decisions.filter(function (x) { return String(x.id) === String(a.refId); })[0]; return 'Decision: ' + (d ? d.text : '#' + a.refId); }
   return a.refType + ' #' + a.refId;
 }
 function filesTab() {
   var list = (S.data.attachments || []).slice().reverse();
-  return '<div class="box"><h3>كل المرفقات <span class="cnt">' + list.length + '</span></h3>' + (list.length ? '<div class="scroll"><table><thead><tr><th>الملف</th><th>مرتبط بـ</th><th>مين رفعه</th><th>متى</th></tr></thead><tbody>' + list.map(function (a) {
+  return '<div class="box"><h3>All attachments <span class="cnt">' + list.length + '</span></h3>' + (list.length ? '<div class="scroll"><table><thead><tr><th>File</th><th>Linked to</th><th>Uploaded by</th><th>When</th></tr></thead><tbody>' + list.map(function (a) {
     return '<tr><td><button class="file" data-act="view" data-fid="' + esc(a.fileId) + '">' + (String(a.mime).indexOf('image') === 0 ? '🖼 ' : '📄 ') + esc(a.name) + '</button></td><td class="muted">' + esc(refLabel(a)) + '</td><td class="lbl">' + esc(a.by) + '</td><td class="lbl">' + esc(ago(a.date)) + '</td></tr>';
-  }).join('') + '</tbody></table></div>' : '<div class="muted">لسا ما في مرفقات. بترفعها من جوا المهمة أو القرار.</div>') + '</div>';
+  }).join('') + '</tbody></table></div>' : '<div class="muted">No attachments yet. You upload them from inside a task or decision.</div>') + '</div>';
 }
 function pickAndUpload(type, id, asCover) {
   var inp = document.createElement('input'); inp.type = 'file';
   inp.onchange = function () {
     var f = inp.files[0]; if (!f) return;
     var max = (S.data.maxUploadMb || 10) * 1024 * 1024;
-    if (f.size > max) { toast('الملف أكبر من ' + (S.data.maxUploadMb || 10) + ' ميغا'); return; }
+    if (f.size > max) { toast('File is larger than ' + (S.data.maxUploadMb || 10) + ' MB'); return; }
     var r = new FileReader();
-    r.onload = function () { toast('بيرفع «' + f.name + '»…'); call('uploadFile', [type, id, f.name, f.type || 'application/octet-stream', String(r.result).split(',')[1] || '', S.me, !!asCover && f.type.indexOf('image/') === 0], 'انرفع الملف ✓'); };
-    r.onerror = function () { toast('ما قدرنا نقرأ الملف'); };
+    r.onload = function () { toast('Uploading "' + f.name + '"…'); call('uploadFile', [type, id, f.name, f.type || 'application/octet-stream', String(r.result).split(',')[1] || '', S.me, !!asCover && f.type.indexOf('image/') === 0], 'File uploaded ✓'); };
+    r.onerror = function () { toast('Could not read the file'); };
     r.readAsDataURL(f);
   };
   inp.click();
@@ -665,22 +665,22 @@ var FILES = {}, CUR = null;
 function b64ToBytes(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
 function openViewer(fid) {
   var a = (S.data.attachments || []).filter(function (x) { return x.fileId === fid; })[0];
-  CUR = { fid: fid, name: a ? a.name : 'ملف' };
+  CUR = { fid: fid, name: a ? a.name : 'File' };
   document.getElementById('vname').textContent = CUR.name;
-  document.getElementById('vbody').innerHTML = '<div style="color:#fff;padding:40px">بيفتح الملف…</div>';
+  document.getElementById('vbody').innerHTML = '<div style="color:#fff;padding:40px">Opening the file…</div>';
   document.getElementById('viewer').classList.add('show');
   if (FILES[fid]) return showFile(FILES[fid]);
   api('getFileData', [fid], function (f) { FILES[fid] = f; if (CUR && CUR.fid === fid) showFile(f); },
-    function (e) { document.getElementById('vbody').innerHTML = '<div style="color:#fff;padding:40px">ما قدرنا نفتح الملف: ' + esc(e && e.message || e) + '</div>'; });
+    function (e) { document.getElementById('vbody').innerHTML = '<div style="color:#fff;padding:40px">Could not open the file: ' + esc(e && e.message || e) + '</div>'; });
 }
 function showFile(f) {
   var box = document.getElementById('vbody'), m = (f.mime || '').toLowerCase(), url = 'data:' + m + ';base64,' + f.b64;
   if (m.indexOf('image/') === 0) box.innerHTML = '<img alt="' + esc(f.name) + '" src="' + url + '">';
-  else if (m === 'application/pdf') { box.innerHTML = '<div style="color:#fff;padding:20px">بيجهّز الصفحات…</div>'; renderPdf(f.b64, box); }
+  else if (m === 'application/pdf') { box.innerHTML = '<div style="color:#fff;padding:20px">Preparing pages…</div>'; renderPdf(f.b64, box); }
   else if (m.indexOf('video/') === 0) box.innerHTML = '<video controls src="' + url + '"></video>';
   else if (m.indexOf('audio/') === 0) box.innerHTML = '<audio controls src="' + url + '"></audio>';
   else if (m.indexOf('text/') === 0 || /json|csv|xml/.test(m)) { box.innerHTML = '<pre></pre>'; box.firstChild.textContent = new TextDecoder('utf-8').decode(b64ToBytes(f.b64)); }
-  else box.innerHTML = '<iframe title="معاينة" src="https://drive.google.com/file/d/' + encodeURIComponent(CUR.fid) + '/preview"></iframe>';
+  else box.innerHTML = '<iframe title="Preview" src="https://drive.google.com/file/d/' + encodeURIComponent(CUR.fid) + '/preview"></iframe>';
 }
 var pdfReady = null;
 function loadPdfJs() {
@@ -704,52 +704,52 @@ function renderPdf(b64, box) {
         box.appendChild(cv); return p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
       });
     })(i);
-  }).catch(function () { box.innerHTML = '<div style="color:#fff;padding:40px">ما قدرنا نعرض الـ PDF هون. اضغط «تحميل».</div>'; });
+  }).catch(function () { box.innerHTML = '<div style="color:#fff;padding:40px">Could not display the PDF here. Click "Download".</div>'; });
 }
 function closeViewer() { document.getElementById('viewer').classList.remove('show'); document.getElementById('vbody').innerHTML = ''; CUR = null; }
 function downloadCur() {
   if (!CUR) return; var f = FILES[CUR.fid];
-  if (!f) { toast('استنى لحتى يفتح الملف'); return; }
+  if (!f) { toast('Wait until the file opens'); return; }
   var u = URL.createObjectURL(new Blob([b64ToBytes(f.b64)], { type: f.mime }));
   var a = document.createElement('a'); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
 }
 
-/* ---------- نوافذ ---------- */
+/* ---------- Dialogs ---------- */
 function showModal(h) { document.getElementById('modal').innerHTML = h; document.getElementById('ov').classList.add('show'); }
 function closeModal() { S.open = null; S.edit = null; document.getElementById('ov').classList.remove('show'); }
 function reopen() { var o = S.open; if (!o) return; if (o.kind === 'task') openTask(o.id, true); else if (EXT.reopen) EXT.reopen(o); }
-function mhead(title) { return '<div class="mhead"><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + title + '</b><button class="x" data-act="close" aria-label="إغلاق">✕</button></div>'; }
+function mhead(title) { return '<div class="mhead"><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + title + '</b><button class="x" data-act="close" aria-label="Close">✕</button></div>'; }
 
 function openTask(id, keep) {
   var t = task(id); if (!t) { closeModal(); return; }
   if (!keep || !S.edit || S.edit.id !== String(id)) S.edit = { id: String(id), subs: parseSubs(t.subs) };
   S.open = { kind: 'task', id: String(id) };
-  var subs = S.edit.subs, files = attsFor('مهمة', t.id).filter(function (a) { return a.fileId !== t.image; });
+  var subs = S.edit.subs, files = attsFor('Task', t.id).filter(function (a) { return a.fileId !== t.image; });
   var h = mhead('#' + esc(t.id) + ' · ' + esc(CFG.title)) + '<div class="mbody">';
   if (t.image) h += '<img class="heroimg" alt="" data-act="view" data-fid="' + esc(t.image) + '" src="' + (S.thumbs[t.image] || '') + '" id="heroimg">';
-  h += '<input class="ttl" id="e_title" value="' + esc(t.title) + '" aria-label="اسم المهمة">';
-  if (late(t)) h += '<div class="alert">⚠ متأخرة ' + nDays(-dd(t.due, today())) + ' عن موعدها</div>';
-  h += '<div class="sts">' + S.data.statuses.map(function (s) { return '<button class="' + ((t.status || 'لازم نعملها') === s ? 'on' : '') + '" data-act="tstatus" data-v="' + s + '">' + s + '</button>'; }).join('') + '</div>';
+  h += '<input class="ttl" id="e_title" value="' + esc(t.title) + '" aria-label="Task name">';
+  if (late(t)) h += '<div class="alert">⚠ Overdue by ' + nDays(-dd(t.due, today())) + '</div>';
+  h += '<div class="sts">' + S.data.statuses.map(function (s) { return '<button class="' + ((t.status || 'To do') === s ? 'on' : '') + '" data-act="tstatus" data-v="' + s + '">' + s + '</button>'; }).join('') + '</div>';
   h += '<div class="fields">' +
-    '<label class="f"><span>الموعد</span><input type="date" class="fld" id="e_due" value="' + esc(d10(t.due)) + '"></label>' +
-    '<label class="f"><span>الأولوية</span><select class="fld" id="e_pri">' + opts(['عالية', 'متوسطة', 'منخفضة'], t.pri || 'متوسطة') + '</select></label>' +
-    '<label class="f"><span>مين ماسكها</span><select class="fld" id="e_owner">' + opts(S.data.people, t.owner) + '</select></label>' +
-    '<label class="f"><span>متكررة</span><select class="fld" id="e_repeat">' + opts([['', 'لا'], ['يومي', 'يومي'], ['أسبوعي', 'أسبوعي'], ['شهري', 'شهري']], t.repeat || '') + '</select></label>' +
-    '<label class="f"><span>المرحلة</span><input class="fld" id="e_phase" value="' + esc(t.phase) + '"></label>' +
-    '<label class="f"><span>الخطوة الحالية</span><input class="fld" id="e_now" value="' + esc(t.now) + '"></label>' +
-    '<label class="f" style="grid-column:1/-1"><span>الخطوة الجاية</span><input class="fld" id="e_next" value="' + esc(t.next) + '"></label></div>';
-  h += '<div class="box"><h3><span>بحاجة قرار؟</span></h3><div class="fields"><label class="f"><span>بحاجة قرار</span><select class="fld" id="e_needs">' + opts(['لا', 'نعم'], t.needs === 'نعم' ? 'نعم' : 'لا') + '</select></label><label class="f"><span>القرار عند</span><select class="fld" id="e_decider">' + opts([''].concat(S.data.people), t.decider) + '</select></label><label class="f" style="grid-column:1/-1"><span>شو القرار المطلوب</span><input class="fld" id="e_q" value="' + esc(t.q) + '"></label></div>' +
-    (t.needs === 'نعم' && isOpen(t) ? '<div class="addrow"><input class="fld" id="dec_ans" placeholder="شو قرّرت؟ (اختياري)"><button class="btn" data-act="decide" data-id="' + t.id + '">تم القرار</button></div>' : '') + '</div>';
-  h += '<div class="box"><h3><span>الخطوات الفرعية</span><span class="lbl">' + subs.filter(function (s) { return s.done; }).length + '/' + subs.length + '</span></h3><ul class="subs">' +
-    subs.map(function (s, i) { return '<li><input type="checkbox" data-act="sub" data-v="' + i + '"' + (s.done ? ' checked' : '') + ' aria-label="' + esc(s.text) + '"><span class="' + (s.done ? 'dn' : '') + '">' + esc(s.text) + '</span><button class="del" data-act="subdel" data-v="' + i + '" aria-label="احذف">✕</button></li>'; }).join('') +
-    '</ul><div class="addrow"><input class="fld" id="e_newsub" placeholder="خطوة جديدة…"><button class="btn ghost" data-act="subadd">زيد</button></div></div>';
-  h += '<div class="box"><h3>ملاحظات</h3><textarea class="fld" id="e_notes">' + esc(t.notes) + '</textarea></div>';
-  h += '<div class="box"><h3>المرفقات</h3><div class="files">' + (files.length ? files.map(function (f) { return '<button class="file" data-act="view" data-fid="' + esc(f.fileId) + '">' + (String(f.mime).indexOf('image') === 0 ? '🖼 ' : '📄 ') + esc(f.name) + '</button>'; }).join('') : '<span class="lbl">ما في مرفقات</span>') + '</div>' +
-    '<div class="addrow"><button class="btn ghost" data-act="upload" data-type="مهمة" data-id="' + t.id + '">📎 ارفع ملف</button><button class="btn ghost" data-act="upcover" data-id="' + t.id + '">🖼 ' + (t.image ? 'غيّر صورة المهمة' : 'حط صورة للمهمة') + '</button></div></div>';
-  h += '<div class="lbl">انضافت ' + esc(d10(t.created) || '—') + (t.doneAt ? ' · خلصت ' + esc(d10(t.doneAt)) : '') + ' · آخر تعديل ' + esc(t.edited || '—') + (t.by ? ' (' + esc(t.by) + ')' : '') + (t.parent ? ' · المهمة الأم #' + esc(t.parent) : '') + '</div>';
-  h += '<button class="btn" data-act="tsave" style="width:100%">احفظ</button>';
-  h += S.delAsk === String(t.id) ? '<div class="row"><span class="lbl">متأكد؟ ما بترجع</span><button class="btn danger" data-act="delyes" data-id="' + t.id + '">احذف نهائياً</button><button class="btn ghost" data-act="del" data-id="">لا</button></div>' : '<button class="btn danger" data-act="del" data-id="' + t.id + '">حذف المهمة</button>';
+    '<label class="f"><span>Due date</span><input type="date" class="fld" id="e_due" value="' + esc(d10(t.due)) + '"></label>' +
+    '<label class="f"><span>Priority</span><select class="fld" id="e_pri">' + opts(['High', 'Medium', 'Low'], t.pri || 'Medium') + '</select></label>' +
+    '<label class="f"><span>Owner</span><select class="fld" id="e_owner">' + opts(S.data.people, t.owner) + '</select></label>' +
+    '<label class="f"><span>Repeats</span><select class="fld" id="e_repeat">' + opts([['', 'No'], ['Daily', 'Daily'], ['Weekly', 'Weekly'], ['Monthly', 'Monthly']], t.repeat || '') + '</select></label>' +
+    '<label class="f"><span>Phase</span><input class="fld" id="e_phase" value="' + esc(t.phase) + '"></label>' +
+    '<label class="f"><span>Current step</span><input class="fld" id="e_now" value="' + esc(t.now) + '"></label>' +
+    '<label class="f" style="grid-column:1/-1"><span>Next step</span><input class="fld" id="e_next" value="' + esc(t.next) + '"></label></div>';
+  h += '<div class="box"><h3><span>Needs a decision?</span></h3><div class="fields"><label class="f"><span>Needs a decision</span><select class="fld" id="e_needs">' + opts(['No', 'Yes'], t.needs === 'Yes' ? 'Yes' : 'No') + '</select></label><label class="f"><span>Decision with</span><select class="fld" id="e_decider">' + opts([''].concat(S.data.people), t.decider) + '</select></label><label class="f" style="grid-column:1/-1"><span>Decision required</span><input class="fld" id="e_q" value="' + esc(t.q) + '"></label></div>' +
+    (t.needs === 'Yes' && isOpen(t) ? '<div class="addrow"><input class="fld" id="dec_ans" placeholder="What did you decide? (optional)"><button class="btn" data-act="decide" data-id="' + t.id + '">Decision made</button></div>' : '') + '</div>';
+  h += '<div class="box"><h3><span>Subtasks</span><span class="lbl">' + subs.filter(function (s) { return s.done; }).length + '/' + subs.length + '</span></h3><ul class="subs">' +
+    subs.map(function (s, i) { return '<li><input type="checkbox" data-act="sub" data-v="' + i + '"' + (s.done ? ' checked' : '') + ' aria-label="' + esc(s.text) + '"><span class="' + (s.done ? 'dn' : '') + '">' + esc(s.text) + '</span><button class="del" data-act="subdel" data-v="' + i + '" aria-label="Delete">✕</button></li>'; }).join('') +
+    '</ul><div class="addrow"><input class="fld" id="e_newsub" placeholder="New step…"><button class="btn ghost" data-act="subadd">Add</button></div></div>';
+  h += '<div class="box"><h3>Notes</h3><textarea class="fld" id="e_notes">' + esc(t.notes) + '</textarea></div>';
+  h += '<div class="box"><h3>Attachments</h3><div class="files">' + (files.length ? files.map(function (f) { return '<button class="file" data-act="view" data-fid="' + esc(f.fileId) + '">' + (String(f.mime).indexOf('image') === 0 ? '🖼 ' : '📄 ') + esc(f.name) + '</button>'; }).join('') : '<span class="lbl">No attachments</span>') + '</div>' +
+    '<div class="addrow"><button class="btn ghost" data-act="upload" data-type="Task" data-id="' + t.id + '">📎 Upload file</button><button class="btn ghost" data-act="upcover" data-id="' + t.id + '">🖼 ' + (t.image ? 'Change task image' : 'Add task image') + '</button></div></div>';
+  h += '<div class="lbl">Added ' + esc(d10(t.created) || '—') + (t.doneAt ? ' · Done ' + esc(d10(t.doneAt)) : '') + ' · Last edited ' + esc(t.edited || '—') + (t.by ? ' (' + esc(t.by) + ')' : '') + (t.parent ? ' · Parent task #' + esc(t.parent) : '') + '</div>';
+  h += '<button class="btn" data-act="tsave" style="width:100%">Save</button>';
+  h += S.delAsk === String(t.id) ? '<div class="row"><span class="lbl">Sure? This cannot be undone</span><button class="btn danger" data-act="delyes" data-id="' + t.id + '">Delete permanently</button><button class="btn ghost" data-act="del" data-id="">No</button></div>' : '<button class="btn danger" data-act="del" data-id="' + t.id + '">Delete task</button>';
   h += '</div>';
   var ov = document.getElementById('ov'), scroll = keep && ov.classList.contains('show') ? document.getElementById('modal').scrollTop : 0;
   showModal(h);
@@ -763,28 +763,28 @@ function taskForm() {
 }
 function saveTaskForm(extra, msg) {
   var t = task(S.edit.id), p = Object.assign(taskForm(), extra || {});
-  if (p.needs === 'نعم' && !p.decider) { toast('اختار مين عنده القرار'); return; }
-  if (p.needs === 'نعم' && t.needs !== 'نعم') p.since = today();
-  call('saveTask', [t.id, p, S.me], msg || 'انحفظ ✓');
+  if (p.needs === 'Yes' && !p.decider) { toast('Choose who holds the decision'); return; }
+  if (p.needs === 'Yes' && t.needs !== 'Yes') p.since = today();
+  call('saveTask', [t.id, p, S.me], msg || 'Saved ✓');
 }
 function keepForm(fn) { var f = taskForm(); fn(); openTask(S.edit.id, true); ['title', 'due', 'pri', 'owner', 'repeat', 'phase', 'now', 'next', 'needs', 'decider', 'q', 'notes'].forEach(function (k) { var x = document.getElementById('e_' + k); if (x) x.value = f[k]; }); }
 
 function openNewTask() {
   S.open = null;
-  showModal(mhead('مهمة جديدة') + '<div class="mbody">' +
-    '<label class="f"><span>المهمة</span><input class="fld" id="n_title" placeholder="شو لازم ينعمل؟"></label>' +
-    '<div class="fields"><label class="f"><span>الموعد</span><input type="date" class="fld" id="n_due"></label>' +
-    '<label class="f"><span>الأولوية</span><select class="fld" id="n_pri">' + opts(['عالية', 'متوسطة', 'منخفضة'], 'متوسطة') + '</select></label>' +
-    '<label class="f"><span>مين ماسكها</span><select class="fld" id="n_owner">' + opts(S.data.people, S.me) + '</select></label>' +
-    '<label class="f"><span>متكررة</span><select class="fld" id="n_repeat">' + opts([['', 'لا'], ['يومي', 'يومي'], ['أسبوعي', 'أسبوعي'], ['شهري', 'شهري']], '') + '</select></label></div>' +
-    '<label class="f"><span>الخطوة الجاية</span><input class="fld" id="n_next"></label>' +
-    '<label class="f"><span>خطوات فرعية (كل سطر خطوة)</span><textarea class="fld" id="n_subs"></textarea></label>' +
-    '<label class="f"><span>ملاحظات</span><textarea class="fld" id="n_notes"></textarea></label>' +
-    '<button class="btn" data-act="createtask" style="width:100%">زيد المهمة</button></div>');
+  showModal(mhead('New task') + '<div class="mbody">' +
+    '<label class="f"><span>Task</span><input class="fld" id="n_title" placeholder="What needs to be done?"></label>' +
+    '<div class="fields"><label class="f"><span>Due date</span><input type="date" class="fld" id="n_due"></label>' +
+    '<label class="f"><span>Priority</span><select class="fld" id="n_pri">' + opts(['High', 'Medium', 'Low'], 'Medium') + '</select></label>' +
+    '<label class="f"><span>Owner</span><select class="fld" id="n_owner">' + opts(S.data.people, S.me) + '</select></label>' +
+    '<label class="f"><span>Repeats</span><select class="fld" id="n_repeat">' + opts([['', 'No'], ['Daily', 'Daily'], ['Weekly', 'Weekly'], ['Monthly', 'Monthly']], '') + '</select></label></div>' +
+    '<label class="f"><span>Next step</span><input class="fld" id="n_next"></label>' +
+    '<label class="f"><span>Subtasks (one step per line)</span><textarea class="fld" id="n_subs"></textarea></label>' +
+    '<label class="f"><span>Notes</span><textarea class="fld" id="n_notes"></textarea></label>' +
+    '<button class="btn" data-act="createtask" style="width:100%">Add task</button></div>');
   setTimeout(function () { var el = document.getElementById('n_title'); if (el) el.focus(); }, 50);
 }
 
-/* ---------- الأحداث ---------- */
+/* ---------- Events ---------- */
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]');
   if (!b) { if (e.target.id === 'ov') closeModal(); return; }
@@ -802,25 +802,25 @@ document.addEventListener('click', function (e) {
   else if (a === 'vclose') closeViewer();
   else if (a === 'dl') downloadCur();
   else if (a === 'upload') pickAndUpload(b.getAttribute('data-type'), id, false);
-  else if (a === 'upcover') pickAndUpload('مهمة', id, true);
-  else if (a === 'tstatus') saveTaskForm({ status: v }, v === 'خلصت' ? 'برافو، خلصت ✓' : 'انحفظ ✓');
+  else if (a === 'upcover') pickAndUpload('Task', id, true);
+  else if (a === 'tstatus') saveTaskForm({ status: v }, v === 'Done' ? 'Well done, finished ✓' : 'Saved ✓');
   else if (a === 'tsave') saveTaskForm();
   else if (a === 'sub') { S.edit.subs[Number(v)].done = b.checked; call('saveTask', [S.edit.id, { subs: joinSubs(S.edit.subs) }, S.me]); }
   else if (a === 'subdel') keepForm(function () { S.edit.subs.splice(Number(v), 1); });
   else if (a === 'subadd') { var nv = val('e_newsub'); if (nv) keepForm(function () { S.edit.subs.push({ done: false, text: nv }); }); }
   else if (a === 'del') { S.delAsk = id || null; keepForm(function () {}); }
-  else if (a === 'delyes') { S.delAsk = null; closeModal(); call('deleteTask', [id, S.me], 'انحذفت المهمة'); }
+  else if (a === 'delyes') { S.delAsk = null; closeModal(); call('deleteTask', [id, S.me], 'Task deleted'); }
   else if (a === 'deciding') { S.deciding = id || null; render(); }
-  else if (a === 'decide') { S.deciding = null; call('decide', [id, val('dec_ans'), S.me], 'انحفظ القرار ✓'); }
-  else if (a === 'addidea') { var it = val('idea_text'); if (it) call('addIdea', [it, S.me], 'انضافت الفكرة'); }
+  else if (a === 'decide') { S.deciding = null; call('decide', [id, val('dec_ans'), S.me], 'Decision saved ✓'); }
+  else if (a === 'addidea') { var it = val('idea_text'); if (it) call('addIdea', [it, S.me], 'Idea added'); }
   else if (a === 'conv') { S.conv = id || null; render(); }
-  else if (a === 'convyes') { S.conv = null; call('ideaToTask', [id, { pri: val('cv_pri'), owner: val('cv_owner') }, S.me], 'صارت مهمة ✓'); }
-  else if (a === 'drop') call('dropIdea', [id, S.me], 'انستبعدت الفكرة');
+  else if (a === 'convyes') { S.conv = null; call('ideaToTask', [id, { pri: val('cv_pri'), owner: val('cv_owner') }, S.me], 'Became task ✓'); }
+  else if (a === 'drop') call('dropIdea', [id, S.me], 'Idea dropped');
   else if (a === 'createtask') {
-    var title = val('n_title'); if (!title) { toast('اكتب اسم المهمة'); return; }
+    var title = val('n_title'); if (!title) { toast('Enter the task name'); return; }
     var subs = val('n_subs').split('\n').map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) { return '[ ] ' + s; }).join('\n');
     var o = { title: title, due: val('n_due'), pri: val('n_pri'), owner: val('n_owner'), repeat: val('n_repeat'), next: val('n_next'), subs: subs, notes: val('n_notes') };
-    closeModal(); call('addTask', [o, S.me], 'انضافت المهمة ✓');
+    closeModal(); call('addTask', [o, S.me], 'Task added ✓');
   }
 });
 document.addEventListener('keydown', function (e) {
