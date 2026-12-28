@@ -129,6 +129,7 @@ td{padding:10px 8px;border-top:1px solid var(--soft);vertical-align:top}
 .sb-done{background:#2F7D4A;color:#fff}
 .sb-cancelled,.sb-to-do,.sb-new{background:#E6E6E6;color:#555}
 select.sb{border:0;appearance:none;-webkit-appearance:none;cursor:pointer;padding:6px 26px 6px 12px;min-height:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;background-repeat:no-repeat;max-width:100%}
+.cl{color:var(--ink);font-size:14px}.cl.tbc{color:var(--amber)}
 .grp{display:flex;align-items:center;gap:8px;margin-top:6px}
 .grp h2{font-size:18px}
 .reqn{font-size:13px;color:var(--ink);white-space:pre-wrap}
@@ -139,6 +140,7 @@ select.sb{border:0;appearance:none;-webkit-appearance:none;cursor:pointer;paddin
 .locked nav,.locked .me,.locked .fab{display:none}
 .gate{max-width:420px;margin:60px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 22px}
 .gate h1{margin-bottom:8px}
+@media(max-width:600px){.rp textarea,select.sb,.fld{font-size:16px}.wm{font-size:17px}.hero{padding:14px}main{gap:14px}.th{width:84px;height:84px}.btn{min-height:44px}}
 </style>
 </head>
 <body>
@@ -233,6 +235,13 @@ function reqSplit(r) {
   var n = String(r.notes || ''), k = n.search(/\bOpen:/);
   return { item: m ? m[1] : w, qty: m ? m[2] : '', main: k >= 0 ? n.slice(0, k).trim() : n, open: k >= 0 ? n.slice(k).replace(/^Open:\s*/, '').trim() : '' };
 }
+var CLIENT_TBC = 'To be confirmed', KNOWN_CLIENTS = [CLIENT_TBC, 'Single Origin', 'Al Bustan Roastery', 'dopabean'];
+function clientOpts(cur) {
+  var l = KNOWN_CLIENTS.slice();
+  rows('clients').forEach(function (c) { if (c.name && l.indexOf(c.name) < 0) l.push(c.name); });
+  if (cur && l.indexOf(cur) < 0) l.push(cur);
+  return l;
+}
 function reqGroup(r) { var m = String(r.notes || '').match(/^(Machines|Creamer & packaging)\b/); return m ? m[1] : 'Other'; }
 function reqThumbs(r) {
   var im = attsFor('Request', r.id).filter(function (a) { return String(a.mime).indexOf('image') === 0; });
@@ -251,6 +260,7 @@ function reqCard(r) {
   var x = reqSplit(r);
   return '<div class="card' + (myBall('requests', r) ? ' ball' : '') + (alertsOf('requests', r).length ? ' late' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="body">' +
     '<div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div class="t">#' + esc(r.id) + ' · ' + esc(x.item || '—') + '</div><div class="lbl" style="text-align:end;white-space:nowrap">by ' + esc(r.reqBy || 'Maen') + '<br>' + esc(fmtDate(r.date)) + '</div></div>' +
+    '<div class="lbl">Client: <b class="cl' + (!r.client || r.client === CLIENT_TBC ? ' tbc' : '') + '">' + esc(r.client || CLIENT_TBC) + '</b></div>' +
     (x.qty ? '<div class="lbl">Quantity: <b style="color:var(--ink)">' + esc(x.qty) + '</b></div>' : '') +
     (x.main ? '<div class="reqn">' + esc(x.main) + '</div>' : '') +
     (x.open ? '<div class="openq"><b>Open questions</b>' + esc(x.open) + '</div>' : '') +
@@ -279,7 +289,7 @@ function grid(list, fn, empty) { return list.length ? '<div class="grid">' + lis
 EXT.home = function () {
   var h = '';
   rows('requests').filter(function (r) { return needsAction('requests', r); }).forEach(function (r) {
-    h += '<div class="item' + (myBall('requests', r) ? ' card ball' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">Request · ' + esc(r.client) + '</span>' + ballTag(r) + alertTags('requests', r) + '</div><div style="font-weight:500">' + esc(String(r.what || '').slice(0, 100)) + '</div><div>' + stBadge(r.status) + '</div></div>';
+    h += '<div class="item' + (myBall('requests', r) ? ' card ball' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">Request #' + esc(r.id) + ' · ' + esc(r.client || CLIENT_TBC) + '</span>' + ballTag(r) + alertTags('requests', r) + '</div><div style="font-weight:500">' + esc(String(r.what || '').slice(0, 100)) + '</div><div>' + stBadge(r.status) + '</div>' + reqThumbs(r) + '</div>';
   });
   rows('orders').filter(function (o) { return needsAction('orders', o); }).forEach(function (o) {
     h += '<div class="item' + (myBall('orders', o) || qcPending(o) ? ' card ball' : '') + '" data-act="item" data-k="orders" data-id="' + o.id + '"><div class="row"><span class="tag t-blue">Order #' + esc(o.id) + ' · ' + esc(o.client) + '</span>' + ballTag(o) + (qcPending(o) ? '<span class="tag t-amber">Approve the inspection</span>' : '') + alertTags('orders', o) + '</div><div style="font-weight:500">' + esc(o.status) + ' · ' + money(calc(o).total) + '</div></div>';
@@ -387,10 +397,11 @@ var FIELDS = {
   shipments: [['container', 'Container number', 'text'], ['carrier', 'Shipping company', 'text'], ['tracking', 'Tracking number', 'text'], ['sail', 'Sailing date', 'date'], ['eta', 'Expected arrival date', 'date'], ['orders', 'Orders included (numbers)', 'text'], ['status', 'Status', 'sel', SHP_ST]],
   prices: [['product', 'Product', 'text'], ['factory', 'Factory', 'text'], ['price', 'Price USD', 'num'], ['moq', 'Min. quantity', 'text'], ['date', 'Date', 'date'], ['order', 'Linked order', 'ord']]
 };
+var k0 = '';
 function fieldHtml(f, v) {
   var id = 'x_' + f[0], full = f[2] === 'area' ? ' style="grid-column:1/-1"' : '', inp;
   if (f[2] === 'sel') inp = '<select class="fld" id="' + id + '">' + opts(f[3], v || f[3][0]) + '</select>';
-  else if (f[2] === 'client') inp = '<select class="fld" id="' + id + '">' + opts([''].concat(rows('clients').map(function (c) { return c.name; })), v) + '</select>';
+  else if (f[2] === 'client') inp = '<select class="fld" id="' + id + '">' + opts(k0 === 'requests' ? clientOpts(v || CLIENT_TBC) : [''].concat(rows('clients').map(function (c) { return c.name; })), v || (k0 === 'requests' ? CLIENT_TBC : '')) + '</select>';
   else if (f[2] === 'req') inp = '<select class="fld" id="' + id + '">' + opts([['', '—']].concat(rows('requests').map(function (r) { return [String(r.id), '#' + r.id + ' · ' + r.client + ' · ' + String(r.what || '').slice(0, 30)]; })), v) + '</select>';
   else if (f[2] === 'ord') inp = '<select class="fld" id="' + id + '">' + opts([['', '—']].concat(rows('orders').map(function (o) { return [String(o.id), '#' + o.id + ' · ' + o.client + ' · ' + money(calc(o).total)]; })), v) + '</select>';
   else if (f[2] === 'shp') inp = '<select class="fld" id="' + id + '">' + opts([['', '—']].concat(rows('shipments').map(function (s) { return [String(s.id), '#' + s.id + ' · ' + (s.container || s.carrier || '')]; })), v) + '</select>';
@@ -410,6 +421,7 @@ function openItem(k, id, preset, keep) {
   var h = mhead(title) + '<div class="mbody">';
   if (r && (k === 'requests' || k === 'orders')) { var al = alertsOf(k, r); h += al.map(function (x) { return '<div class="alert">⚠ ' + esc(x) + '</div>'; }).join(''); if (myBall(k, r)) h += '<div class="alert" style="background:var(--greenbg);color:var(--green)">● Ball is with you</div>'; }
   if (r && k === 'orders') h += orderSummary(r);
+  k0 = k;
   h += '<div class="fields">' + FIELDS[k].map(function (f) { return fieldHtml(f, base[f[0]]); }).join('') + '</div>';
   h += '<button class="btn" data-act="' + (r ? 'saverow' : 'addrow') + '" data-k="' + k + '" data-id="' + (r ? r.id : '') + '" style="width:100%">' + (r ? 'Save' : 'Add') + '</button>';
   if (r && REF[k]) h += '<div class="box"><h3>Files</h3>' + attBar(REF[k], r.id, true) + '</div>';
@@ -419,7 +431,7 @@ function openItem(k, id, preset, keep) {
     h += '<div class="box"><h3>Notes <span class="cnt">' + ns.length + '</span></h3>' + ns.map(function (n) { return '<div style="border-top:1px solid var(--soft);padding:6px 0"><div class="lbl">' + esc(n.by) + ' · ' + esc(n.time) + '</div><div style="white-space:pre-wrap">' + esc(n.text) + '</div></div>'; }).join('') +
       '<div class="addrow"><input class="fld" id="x_note" placeholder="Write a note…"><button class="btn ghost" data-act="addnote" data-k="' + k + '" data-id="' + r.id + '">Add</button></div></div>';
   }
-  if (r && k === 'requests' && r.status !== 'Became order' && r.status !== 'Done') h += '<button class="btn ghost" data-act="newrow" data-k="orders" data-v="' + esc(r.client) + '" data-req="' + r.id + '">Convert to order</button>';
+  if (false && r && k === 'requests' && r.status !== 'Became order' && r.status !== 'Done') h += '<button class="btn ghost" data-act="newrow" data-k="orders" data-v="' + esc(r.client) + '" data-req="' + r.id + '">Convert to order</button>';
   if (r && r.edited) h += '<div class="lbl">Last edited ' + esc(r.edited) + (r.by ? ' (' + esc(r.by) + ')' : '') + '</div>';
   h += '</div>';
   var scroll = keep ? document.getElementById('modal').scrollTop : 0;
@@ -497,7 +509,7 @@ document.addEventListener('change', function (e) {
 </script>
 
 <script>
-var S = { data: null, me: '', tab: 'home', who: 'all', stat: '', open: null, edit: null, showDone: false, thumbs: {}, conv: null, deciding: null };
+var S = { data: null, me: '', tab: 'requests', who: 'all', stat: '', open: null, edit: null, showDone: false, thumbs: {}, conv: null, deciding: null };
 try { S.me = localStorage.getItem(CFG.store + '_me') || ''; var tb = localStorage.getItem(CFG.store + '_tab'); if (tb) S.tab = tb; } catch (e) {}
 
 var PRI = { 'High': 1, 'Medium': 2, 'Low': 3 };
@@ -607,12 +619,17 @@ function taskCard(t) {
 }
 
 /* ---------- View ---------- */
-function tabsList() { return BASE_TABS.slice(0, 1).concat(typeof EXT.tabs === 'function' ? EXT.tabs() : EXT.tabs, BASE_TABS.slice(1)); }
+/* Simplified: only these tabs are shown for now. The others (and all their data in the sheet) are only hidden; add a name here to show it again. */
+var SHOWN_TABS = ['requests', 'home', 'tasks'];
+function tabsList() {
+  var all = BASE_TABS.slice(0, 1).concat(typeof EXT.tabs === 'function' ? EXT.tabs() : EXT.tabs, BASE_TABS.slice(1));
+  return SHOWN_TABS.map(function (n) { return all.filter(function (t) { return t[0] === n; })[0]; }).filter(Boolean);
+}
 function render() {
   var d = S.data; if (!d) return;
   document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">I am:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('');
   var tabs = tabsList();
-  if (!tabs.some(function (t) { return t[0] === S.tab; })) S.tab = 'home';
+  if (!tabs.some(function (t) { return t[0] === S.tab; })) S.tab = tabs[0][0];
   document.getElementById('tabs').innerHTML = tabs.map(function (t) {
     var n = EXT.badge[t[0]] ? EXT.badge[t[0]]() : 0;
     return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + (n ? ' <span class="badge">' + n + '</span>' : '') + '</button>';
