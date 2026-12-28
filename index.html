@@ -242,7 +242,7 @@ function clientOpts(cur) {
   if (cur && l.indexOf(cur) < 0) l.push(cur);
   return l;
 }
-function reqGroup(r) { var m = String(r.notes || '').match(/^(Machines|Creamer & packaging)\b/); return m ? m[1] : 'Other'; }
+function reqGroup(r) { var m = String(r.notes || '').match(/^(Machines|Creamer & packaging|Accessories)\b/); return m ? m[1] : 'Other'; }
 function reqThumbs(r) {
   var im = attsFor('Request', r.id).filter(function (a) { return String(a.mime).indexOf('image') === 0; });
   if (!im.length) return '';
@@ -355,7 +355,7 @@ EXT.render.requests = function () {
   var all = rows('requests'), list = S.reqAll ? all : all.filter(reqOpen);
   var h = '<div class="row between"><h2>Requests <span class="cnt">' + list.length + '</span></h2><div class="row"><button class="pill' + (S.reqAll ? ' on' : '') + '" data-act="reqall">' + (S.reqAll ? 'All' : 'Open only') + '</button><button class="btn" data-act="newrow" data-k="requests">+ Request</button></div></div>';
   if (!list.length) return h + '<div class="empty">No open requests.</div>';
-  ['Machines', 'Creamer & packaging', 'Other'].forEach(function (g) {
+  ['Machines', 'Creamer & packaging', 'Accessories', 'Other'].forEach(function (g) {
     var items = list.filter(function (r) { return reqGroup(r) === g; }).sort(function (a, b) { return Number(a.id) - Number(b.id); });
     if (items.length) h += '<div class="grp"><h2>' + esc(g) + ' <span class="cnt">' + items.length + '</span></h2></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))">' + items.map(reqCard).join('') + '</div>';
   });
