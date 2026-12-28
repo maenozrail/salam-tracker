@@ -291,6 +291,9 @@ EXT.home = function () {
   rows('requests').filter(function (r) { return needsAction('requests', r); }).forEach(function (r) {
     h += '<div class="item' + (myBall('requests', r) ? ' card ball' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">Request #' + esc(r.id) + ' · ' + esc(r.client || CLIENT_TBC) + '</span>' + ballTag(r) + alertTags('requests', r) + '</div><div style="font-weight:500">' + esc(String(r.what || '').slice(0, 100)) + '</div><div>' + stBadge(r.status) + '</div>' + reqThumbs(r) + '</div>';
   });
+  rows('requests').filter(function (r) { return reqOpen(r) && !needsAction('requests', r) && reqThumbs(r); }).forEach(function (r) {
+    h += '<div class="item" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">Request #' + esc(r.id) + ' · ' + esc(r.client || CLIENT_TBC) + '</span>' + ballTag(r) + '</div><div style="font-weight:500">' + esc(reqSplit(r).item.slice(0, 100)) + '</div><div>' + stBadge(r.status) + '</div>' + reqThumbs(r) + '</div>';
+  });
   rows('orders').filter(function (o) { return needsAction('orders', o); }).forEach(function (o) {
     h += '<div class="item' + (myBall('orders', o) || qcPending(o) ? ' card ball' : '') + '" data-act="item" data-k="orders" data-id="' + o.id + '"><div class="row"><span class="tag t-blue">Order #' + esc(o.id) + ' · ' + esc(o.client) + '</span>' + ballTag(o) + (qcPending(o) ? '<span class="tag t-amber">Approve the inspection</span>' : '') + alertTags('orders', o) + '</div><div style="font-weight:500">' + esc(o.status) + ' · ' + money(calc(o).total) + '</div></div>';
   });
