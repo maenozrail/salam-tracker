@@ -113,6 +113,27 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:var(--mute);font-size:12px;font-weight:500;padding:8px}
 td{padding:10px 8px;border-top:1px solid var(--soft);vertical-align:top}
 .scroll{overflow-x:auto}
+
+.sb{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 11px;white-space:nowrap;background:#E6E6E6;color:#444}
+.sb-waiting-on-client,.sb-waiting{background:#FBE3B8;color:#8A5A00}
+.sb-quote-requested,.sb-in-progress{background:#D3E4FA;color:#1F4E8C}
+.sb-quoted{background:#E4D9F5;color:#5B3A99}
+.sb-approved{background:#CBEBD6;color:#1E6B3A}
+.sb-ordered{background:#1F4E8C;color:#fff}
+.sb-shipped{background:#0F7C86;color:#fff}
+.sb-done{background:#2F7D4A;color:#fff}
+.sb-cancelled,.sb-to-do,.sb-new{background:#E6E6E6;color:#555}
+select.sb{border:0;appearance:none;-webkit-appearance:none;cursor:pointer;padding:6px 26px 6px 12px;min-height:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;background-repeat:no-repeat;max-width:100%}
+.grp{display:flex;align-items:center;gap:8px;margin-top:6px}
+.grp h2{font-size:18px}
+.reqn{font-size:13px;color:var(--ink);white-space:pre-wrap}
+.openq{background:var(--amberbg);border-inline-start:3px solid var(--amber);border-radius:8px;padding:8px 10px;font-size:13px;color:#6B4A0F}
+.openq b{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
+.ths{display:flex;gap:8px;flex-wrap:wrap}
+.th{width:72px;height:72px;border-radius:10px;border:1px solid var(--line);background:var(--soft) center/cover no-repeat;padding:0;cursor:zoom-in}
+.locked nav,.locked .me,.locked .fab{display:none}
+.gate{max-width:420px;margin:60px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 22px}
+.gate h1{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -137,7 +158,7 @@ var EXT = { tabs: [], render: {}, home: null, badge: {}, fab: {}, act: {}, submi
 </script>
 <script>
 /* ================= Salam · Sourcing from China ================= */
-var REQ_ST = ['New', 'Catalogs sent', 'Need details', 'Became order', 'Cancelled'];
+var REQ_ST = ['Waiting on client', 'Quote requested', 'Quoted', 'Approved', 'Ordered', 'Shipped', 'Done'];
 var ORD_ST = ['Confirmation', 'Production', 'Quality check', 'Ready', 'Shipping', 'Arrived'];
 var SHP_ST = ['Preparing', 'Sailed', 'Arrived'];
 var BALL = ['Maen', 'Salam', 'Client'];
@@ -156,7 +177,7 @@ EXT.tabs = function () {
 function num(x) { return Number(x) || 0; }
 function rows(k) { return (S.data && S.data[k]) || []; }
 function rowOf(k, id) { return rows(k).filter(function (r) { return String(r.id) === String(id); })[0]; }
-function reqOpen(r) { return ['Became order', 'Cancelled'].indexOf(r.status) < 0; }
+function reqOpen(r) { return ['Done', 'Became order', 'Cancelled'].indexOf(r.status) < 0; }
 function ordOpen(o) { return o.status !== 'Arrived'; }
 function calc(o) {
   var goods = num(o.goods), ship = num(o.ship), sc = num(o.salamCom), mc = num(o.maenCom);
@@ -197,12 +218,32 @@ EXT.badge.orders = function () { return rows('orders').filter(function (o) { ret
 /* ---------- Cards ---------- */
 function ballTag(r) { return r.ball ? '<span class="tag ' + (r.ball === S.me ? 't-green' : '') + '">Ball with ' + esc(r.ball === S.me ? 'you' : r.ball) + '</span>' : ''; }
 function alertTags(k, r) { return alertsOf(k, r).map(function (x) { return '<span class="tag t-red">⚠ ' + esc(x) + '</span>'; }).join(''); }
+function stBadge(st) { st = st || 'To do'; return '<span class="sb sb-' + String(st).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + esc(st) + '</span>'; }
+function stSelect(st, list, chg, id) {
+  var l = list.indexOf(st) < 0 && st ? [st].concat(list) : list;
+  return '<select class="sb sb-' + String(st).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '" data-chg="' + chg + '" data-id="' + esc(id) + '" aria-label="Status">' + opts(l, st) + '</select>';
+}
+function reqSplit(r) {
+  var w = String(r.what || ''), m = w.match(/^(.*?)\s+-\s+qty:\s*(.*)$/i);
+  var n = String(r.notes || ''), k = n.search(/\bOpen:/);
+  return { item: m ? m[1] : w, qty: m ? m[2] : '', main: k >= 0 ? n.slice(0, k).trim() : n, open: k >= 0 ? n.slice(k).replace(/^Open:\s*/, '').trim() : '' };
+}
+function reqGroup(r) { var m = String(r.notes || '').match(/^(Machines|Creamer & packaging)\b/); return m ? m[1] : 'Other'; }
+function reqThumbs(r) {
+  var im = attsFor('Request', r.id).filter(function (a) { return String(a.mime).indexOf('image') === 0; });
+  if (!im.length) return '';
+  return '<div class="ths">' + im.map(function (a) { var t = S.thumbs[a.fileId]; return '<button class="th" data-act="view" data-fid="' + esc(a.fileId) + '" title="' + esc(a.name) + '" aria-label="Enlarge ' + esc(a.name) + '"' + (t ? ' style="background-image:url(\'' + t + '\')"' : '') + '></button>'; }).join('') + '</div>';
+}
 function reqCard(r) {
+  var x = reqSplit(r);
   return '<div class="card' + (myBall('requests', r) ? ' ball' : '') + (alertsOf('requests', r).length ? ' late' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="body">' +
-    '<div class="top"><span>Request #' + esc(r.id) + ' · ' + esc(r.client) + '</span><span>' + esc(fmtDate(r.date)) + '</span></div>' +
-    '<div class="t">' + esc(String(r.what || '—').slice(0, 120)) + '</div>' +
-    '<div class="meta"><span class="tag t-blue">' + esc(r.status) + '</span>' + ballTag(r) + alertTags('requests', r) +
-    (attsFor('Request', r.id).length ? '<span class="tag">📎 ' + attsFor('Request', r.id).length + '</span>' : '') + '</div></div></div>';
+    '<div class="top"><span>#' + esc(r.id) + ' · ' + esc(r.client) + '</span><span>' + esc(fmtDate(r.date)) + '</span></div>' +
+    '<div class="t">' + esc(x.item || '—') + '</div>' +
+    (x.qty ? '<div class="lbl">Quantity: <b style="color:var(--ink)">' + esc(x.qty) + '</b></div>' : '') +
+    '<div class="meta">' + stSelect(r.status || REQ_ST[0], REQ_ST, 'reqstatus', r.id) + ballTag(r) + alertTags('requests', r) + '</div>' +
+    (x.main ? '<div class="reqn">' + esc(x.main) + '</div>' : '') +
+    (x.open ? '<div class="openq"><b>Open questions</b>' + esc(x.open) + '</div>' : '') +
+    reqThumbs(r) + '</div></div>';
 }
 function ordCard(o) {
   var c = calc(o);
@@ -225,7 +266,7 @@ function grid(list, fn, empty) { return list.length ? '<div class="grid">' + lis
 EXT.home = function () {
   var h = '';
   rows('requests').filter(function (r) { return needsAction('requests', r); }).forEach(function (r) {
-    h += '<div class="item' + (myBall('requests', r) ? ' card ball' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">Request · ' + esc(r.client) + '</span>' + ballTag(r) + alertTags('requests', r) + '</div><div style="font-weight:500">' + esc(String(r.what || '').slice(0, 100)) + '</div><div class="lbl">' + esc(r.status) + '</div></div>';
+    h += '<div class="item' + (myBall('requests', r) ? ' card ball' : '') + '" data-act="item" data-k="requests" data-id="' + r.id + '"><div class="row"><span class="tag t-blue">Request · ' + esc(r.client) + '</span>' + ballTag(r) + alertTags('requests', r) + '</div><div style="font-weight:500">' + esc(String(r.what || '').slice(0, 100)) + '</div><div>' + stBadge(r.status) + '</div></div>';
   });
   rows('orders').filter(function (o) { return needsAction('orders', o); }).forEach(function (o) {
     h += '<div class="item' + (myBall('orders', o) || qcPending(o) ? ' card ball' : '') + '" data-act="item" data-k="orders" data-id="' + o.id + '"><div class="row"><span class="tag t-blue">Order #' + esc(o.id) + ' · ' + esc(o.client) + '</span>' + ballTag(o) + (qcPending(o) ? '<span class="tag t-amber">Approve the inspection</span>' : '') + alertTags('orders', o) + '</div><div style="font-weight:500">' + esc(o.status) + ' · ' + money(calc(o).total) + '</div></div>';
@@ -286,8 +327,13 @@ function comTable(ords) {
 /* ---------- Requests / Orders / Shipments / Prices ---------- */
 EXT.render.requests = function () {
   var all = rows('requests'), list = S.reqAll ? all : all.filter(reqOpen);
-  return '<div class="row between"><h2>Requests <span class="cnt">' + list.length + '</span></h2><div class="row"><button class="pill' + (S.reqAll ? ' on' : '') + '" data-act="reqall">' + (S.reqAll ? 'All' : 'Open only') + '</button><button class="btn" data-act="newrow" data-k="requests">+ Request</button></div></div>' +
-    grid(list.slice().sort(function (a, b) { return needsAction('requests', b) - needsAction('requests', a); }), reqCard, 'No open requests.');
+  var h = '<div class="row between"><h2>Requests <span class="cnt">' + list.length + '</span></h2><div class="row"><button class="pill' + (S.reqAll ? ' on' : '') + '" data-act="reqall">' + (S.reqAll ? 'All' : 'Open only') + '</button><button class="btn" data-act="newrow" data-k="requests">+ Request</button></div></div>';
+  if (!list.length) return h + '<div class="empty">No open requests.</div>';
+  ['Machines', 'Creamer & packaging', 'Other'].forEach(function (g) {
+    var items = list.filter(function (r) { return reqGroup(r) === g; }).sort(function (a, b) { return Number(a.id) - Number(b.id); });
+    if (items.length) h += '<div class="grp"><h2>' + esc(g) + ' <span class="cnt">' + items.length + '</span></h2></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))">' + items.map(reqCard).join('') + '</div>';
+  });
+  return h;
 };
 EXT.render.orders = function () {
   var all = rows('orders'), list = S.ordAll ? all : all.filter(ordOpen);
@@ -360,7 +406,7 @@ function openItem(k, id, preset, keep) {
     h += '<div class="box"><h3>Notes <span class="cnt">' + ns.length + '</span></h3>' + ns.map(function (n) { return '<div style="border-top:1px solid var(--soft);padding:6px 0"><div class="lbl">' + esc(n.by) + ' · ' + esc(n.time) + '</div><div style="white-space:pre-wrap">' + esc(n.text) + '</div></div>'; }).join('') +
       '<div class="addrow"><input class="fld" id="x_note" placeholder="Write a note…"><button class="btn ghost" data-act="addnote" data-k="' + k + '" data-id="' + r.id + '">Add</button></div></div>';
   }
-  if (r && k === 'requests' && r.status !== 'Became order') h += '<button class="btn ghost" data-act="newrow" data-k="orders" data-v="' + esc(r.client) + '" data-req="' + r.id + '">Convert to order</button>';
+  if (r && k === 'requests' && r.status !== 'Became order' && r.status !== 'Done') h += '<button class="btn ghost" data-act="newrow" data-k="orders" data-v="' + esc(r.client) + '" data-req="' + r.id + '">Convert to order</button>';
   if (r && r.edited) h += '<div class="lbl">Last edited ' + esc(r.edited) + (r.by ? ' (' + esc(r.by) + ')' : '') + '</div>';
   h += '</div>';
   var scroll = keep ? document.getElementById('modal').scrollTop : 0;
@@ -427,6 +473,8 @@ EXT.fab = { clients: function () { EXT.act.newrow({ getAttribute: function (a) {
   commission: function () { EXT.act.newrow({ getAttribute: function (a) { return a === 'data-k' ? 'maenCom' : null; } }); } };
 /* When the client type changes, the percentages are filled in automatically (you can change them) */
 document.addEventListener('change', function (e) {
+  var c = e.target.getAttribute && e.target.getAttribute('data-chg');
+  if (c === 'reqstatus') { call('saveRow', ['requests', e.target.getAttribute('data-id'), { status: e.target.value }, S.me], 'Status saved ✓'); return; }
   if (e.target.id !== 'x_type') return;
   var s = document.getElementById('x_salamPct'), m = document.getElementById('x_maenPct');
   if (s) s.value = 5; if (m) m.value = e.target.value === 'My company' ? 0 : 5;
@@ -438,9 +486,10 @@ var S = { data: null, me: '', tab: 'home', who: 'all', stat: '', open: null, edi
 try { S.me = localStorage.getItem(CFG.store + '_me') || ''; var tb = localStorage.getItem(CFG.store + '_tab'); if (tb) S.tab = tb; } catch (e) {}
 
 var PRI = { 'High': 1, 'Medium': 2, 'Low': 3 };
-var OPEN_ST = ['To do', 'In progress', 'Waiting'];
+var OPEN_ST = ['To do', 'In progress', 'Waiting', 'Waiting on client', 'Quote requested', 'Quoted', 'Approved', 'Ordered', 'Shipped'];
+var BOARD_ST = ['To do', 'In progress', 'Waiting'];
 var ST_TAG = { 'To do': '', 'In progress': 't-blue', 'Waiting': 't-amber', 'Done': 't-green', 'Cancelled': '' };
-var ST_DOT = { 'To do': '#B7791F', 'In progress': '#3E6FB0', 'Waiting': '#8A6BB0', 'Done': '#2F7D4A', 'Cancelled': '#9AA0A6' };
+var ST_DOT = { 'To do': '#B7791F', 'In progress': '#3E6FB0', 'Waiting': '#8A6BB0', 'Done': '#2F7D4A', 'Cancelled': '#9AA0A6', 'Waiting on client': '#B7791F', 'Quote requested': '#3E6FB0', 'Quoted': '#5B3A99', 'Approved': '#1E6B3A', 'Ordered': '#1F4E8C', 'Shipped': '#0F7C86' };
 var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var BASE_TABS = [['home', 'Home'], ['tasks', 'Tasks'], ['decisions', 'Decisions'], ['ideas', 'Ideas'], ['files', 'Attachments']];
 
@@ -467,9 +516,16 @@ function sync(t) { document.getElementById('sync').textContent = t; }
 var API_KEY = (function () {
   var m = location.hash.match(/k=([A-Za-z0-9]+)/), k = m ? m[1] : '';
   try { if (k) localStorage.setItem(CFG.store + '_key', k); else k = localStorage.getItem(CFG.store + '_key') || ''; } catch (e) {}
+  if (m) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   return k;
 })();
+function gate() {
+  document.body.classList.add('locked');
+  sync('');
+  document.getElementById('app').innerHTML = '<div class="gate"><h1>Ask Maen for the link</h1><div class="muted">This page needs the private link that Maen shares. Open that link once and the page remembers it on this device.</div></div>';
+}
 function api(fn, args, ok, fail) {
+  if (!API_KEY) { fail(new Error('NOKEY')); return; }
   fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: API_KEY, fn: fn, args: args || [] }) })
     .then(function (r) { return r.json(); })
     .then(function (res) { if (res && res.ok) ok(res.data); else fail(new Error(res && res.error || 'Unexpected response')); })
@@ -484,13 +540,15 @@ function setData(d) {
   S.data = d;
   if (d.people.indexOf(S.me) < 0) S.me = d.people[0];
   var need = d.tasks.filter(function (t) { return t.image && !(t.image in S.thumbs); }).map(function (t) { return t.image; });
-  if (need.length) { need.forEach(function (id) { S.thumbs[id] = ''; }); api('getThumbs', [need], function (m) { Object.keys(m).forEach(function (k) { S.thumbs[k] = m[k]; }); render(); if (S.open && S.open.kind === 'task') openTask(S.open.id, true); }, function () {}); }
+  (d.attachments || []).forEach(function (a) { if (String(a.mime).indexOf('image') === 0 && !(a.fileId in S.thumbs) && need.indexOf(a.fileId) < 0) need.push(a.fileId); });
+  if (need.length) { need.forEach(function (id) { S.thumbs[id] = ''; }); api('getThumbs', [need], function (m) { Object.keys(m).forEach(function (k) { S.thumbs[k] = m[k]; if (!m[k]) fullThumb(k); }); render(); if (S.open && S.open.kind === 'task') openTask(S.open.id, true); }, function () {}); }
   render();
   if (S.open) reopen();
 }
+function fullThumb(id) { api('getFileData', [id], function (f) { FILES[id] = f; if (String(f.mime).indexOf('image/') === 0) { S.thumbs[id] = 'data:' + f.mime + ';base64,' + f.b64; render(); } }, function () {}); }
 function load() {
   api('getData', [], function (d) { setData(d); sync('Updated · ' + d.now.slice(11)); },
-    function (e) { if (S.data) { sync('Could not update'); return; } document.getElementById('app').innerHTML = '<div class="err">Could not read the sheet: ' + esc(e && e.message || e) + '</div>'; });
+    function (e) { var m = String(e && e.message || e); if (m === 'NOKEY' || /wrong key|Link incomplete/i.test(m)) { S.data = null; gate(); return; } if (S.data) { sync('Could not update'); return; } document.getElementById('app').innerHTML = '<div class="err">Could not read the sheet: ' + esc(e && e.message || e) + '</div>'; });
 }
 
 /* ---------- Tasks ---------- */
@@ -524,7 +582,7 @@ function taskCard(t) {
     '<div class="t">' + esc(t.title) + '</div>' +
     (t.next && isOpen(t) ? '<div class="lbl">Next: ' + esc(t.next) + '</div>' : '') +
     '<div class="meta">' + (di ? '<span class="tag ' + di.cls + '">' + esc(di.txt) + '</span>' : '') +
-    '<span class="tag ' + (ST_TAG[t.status] || '') + '">' + esc(t.status || 'To do') + '</span>' +
+    stBadge(t.status) +
     (t.owner ? '<span class="tag">' + esc(t.owner) + '</span>' : '') +
     (t.needs === 'Yes' && isOpen(t) ? '<span class="tag t-amber">Decision with ' + esc(t.decider) + '</span>' : '') +
     (t.repeat ? '<span class="tag">↻ ' + esc(t.repeat) + '</span>' : '') +
@@ -566,7 +624,7 @@ function home() {
   }).join('');
   h += mine.slice(0, 6).map(function (t) {
     var di = dueInfo(t);
-    return '<div class="item" data-act="task" data-id="' + t.id + '"><div class="row"><span class="tag ' + (ST_TAG[t.status] || '') + '">' + esc(t.status) + '</span>' + (di ? '<span class="tag ' + di.cls + '">' + esc(di.txt) + '</span>' : '') + '</div><div style="font-weight:500">' + esc(t.title) + '</div>' + (t.next ? '<div class="lbl">Next step: ' + esc(t.next) + '</div>' : '') + '</div>';
+    return '<div class="item" data-act="task" data-id="' + t.id + '"><div class="row">' + stBadge(t.status) + (di ? '<span class="tag ' + di.cls + '">' + esc(di.txt) + '</span>' : '') + '</div><div style="font-weight:500">' + esc(t.title) + '</div>' + (t.next ? '<div class="lbl">Next step: ' + esc(t.next) + '</div>' : '') + '</div>';
   }).join('');
   if (!myDecs.length && !mine.length && !extHome) h += '<div style="opacity:.9">Nothing needed from you right now 👌</div>';
   h += '</section>';
@@ -592,7 +650,7 @@ function tasksTab() {
     var ls = list.filter(f).sort(sortTasks);
     return h + '<div class="row"><span class="tag t-blue">' + names[S.stat] + '</span><button class="pill" data-act="stat" data-v="">✕ Clear filter</button></div>' + (ls.length ? '<div class="grid">' + ls.map(taskCard).join('') + '</div>' : '<div class="empty">Nothing here 👌</div>');
   }
-  h += '<div class="cols">' + OPEN_ST.map(function (st) {
+  h += '<div class="cols">' + OPEN_ST.filter(function (st) { return BOARD_ST.indexOf(st) >= 0 || list.some(function (t) { return t.status === st; }); }).map(function (st) {
     var items = list.filter(function (t) { return (t.status || 'To do') === st; }).sort(sortTasks);
     return '<div class="col"><h2 style="font-size:15px"><span style="width:10px;height:10px;border-radius:50%;background:' + ST_DOT[st] + '"></span>' + st + ' <span class="cnt">' + items.length + '</span></h2>' + (items.length ? items.map(taskCard).join('') : '<div class="muted" style="padding:6px">Empty</div>') + '</div>';
   }).join('') + '</div>';
@@ -629,7 +687,7 @@ function ideasTab() {
 }
 
 /* ---------- Attachments ---------- */
-function attsFor(type, id) { return (S.data.attachments || []).filter(function (a) { return a.refType === type && String(a.refId) === String(id); }); }
+function attsFor(type, id) { return (S.data.attachments || []).filter(function (a) { return a.refType === type && String(a.refId).split(/[,;\s]+/).indexOf(String(id)) >= 0; }); }
 function attBar(type, id, withUpload) {
   var list = attsFor(type, id);
   if (!list.length && !withUpload) return '';
@@ -786,6 +844,7 @@ function openNewTask() {
 
 /* ---------- Events ---------- */
 document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-chg]')) return;
   var b = e.target.closest('[data-act]');
   if (!b) { if (e.target.id === 'ov') closeModal(); return; }
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
