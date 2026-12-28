@@ -623,7 +623,9 @@ function taskCard(t) {
 
 /* ---------- View ---------- */
 /* Simplified: only these tabs are shown for now. The others (and all their data in the sheet) are only hidden; add a name here to show it again. */
-var SHOWN_TABS = ['requests', 'home', 'tasks'];
+var SHOWN_TABS = ['requests', 'home'];
+/* Requests only (Maen, 28-12-2026): tasks and ideas are hidden and + always adds a request. Add 'tasks' above to bring them back. */
+function tasksOn() { return SHOWN_TABS.indexOf('tasks') >= 0; }
 function tabsList() {
   var all = BASE_TABS.slice(0, 1).concat(typeof EXT.tabs === 'function' ? EXT.tabs() : EXT.tabs, BASE_TABS.slice(1));
   return SHOWN_TABS.map(function (n) { return all.filter(function (t) { return t[0] === n; })[0]; }).filter(Boolean);
@@ -647,11 +649,14 @@ function render() {
   document.getElementById('app').innerHTML = h;
 }
 
+function newsBox(d) {
+  return '<div class="box"><h3>What’s new</h3><div class="list">' + (d.log.length ? d.log.slice(0, 12).map(function (l) { return '<div><span>' + esc(l.text) + '</span><span class="muted" style="white-space:nowrap">' + esc(l.who) + ' · ' + esc(ago(l.when)) + '</span></div>'; }).join('') : '<div class="muted">Nothing yet.</div>') + '</div></div>';
+}
 function home() {
-  var d = S.data, all = d.tasks, open = all.filter(isOpen);
+  var d = S.data, all = tasksOn() ? d.tasks : [], open = all.filter(isOpen);
   var myDecs = open.filter(needsMyDecision);
   var mine = open.filter(function (t) { return t.owner === S.me; }).sort(function (a, b) { return (late(b) - late(a)) || sortTasks(a, b); });
-  var h = '<section class="hero"><div class="row between"><h1>Needed from you, ' + esc(S.me) + '</h1><span style="font-size:13px;opacity:.9">' + myDecs.length + ' decisions · ' + mine.length + ' tasks</span></div>';
+  var h = '<section class="hero"><div class="row between"><h1>Needed from you, ' + esc(S.me) + '</h1><span style="font-size:13px;opacity:.9">' + (tasksOn() ? myDecs.length + ' decisions · ' + mine.length + ' tasks' : EXT.badge.requests() + (EXT.badge.requests() === 1 ? ' request' : ' requests')) + '</span></div>';
   var extHome = EXT.home ? EXT.home() : '';
   h += extHome;
   h += myDecs.map(function (t) {
@@ -663,10 +668,11 @@ function home() {
   }).join('');
   if (!myDecs.length && !mine.length && !extHome) h += '<div style="opacity:.9">Nothing needed from you right now 👌</div>';
   h += '</section>';
+  if (!tasksOn()) return h + newsBox(d);
   var weekDone = all.filter(function (t) { return t.status === 'Done' && t.doneAt && dd(today(), t.doneAt) <= 7; }).length;
   var k = [['open', 'Open tasks', open.length, ''], ['late', 'Overdue', open.filter(late).length, 'red'], ['wait', 'Waiting', open.filter(function (t) { return t.status === 'Waiting'; }).length, 'amber'], ['dec', 'Needs a decision', open.filter(function (t) { return t.needs === 'Yes'; }).length, 'amber'], ['done', 'Done this week', weekDone, 'green']];
   h += '<div class="stats">' + k.map(function (x) { return '<button class="stat ' + x[3] + '" data-act="stat" data-v="' + x[0] + '"><div class="n">' + x[2] + '</div><div class="l">' + x[1] + '</div></button>'; }).join('') + '</div>';
-  h += '<div class="cols"><div class="box"><h3>What’s new</h3><div class="list">' + (d.log.length ? d.log.slice(0, 12).map(function (l) { return '<div><span>' + esc(l.text) + '</span><span class="muted" style="white-space:nowrap">' + esc(l.who) + ' · ' + esc(ago(l.when)) + '</span></div>'; }).join('') : '<div class="muted">Nothing yet.</div>') + '</div></div>';
+  h += '<div class="cols">' + newsBox(d);
   h += '<div class="box"><h3>Ideas for discussion</h3>' + ideaForm() + d.ideas.filter(function (i) { return i.status === 'To discuss'; }).slice(0, 5).map(ideaCard).join('') + '</div></div>';
   return h;
 }
@@ -891,7 +897,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'showdone') { S.showDone = !S.showDone; render(); }
   else if (a === 'task') openTask(id);
   else if (a === 'close') closeModal();
-  else if (a === 'new') { if (EXT.fab[S.tab]) EXT.fab[S.tab](); else openNewTask(); }
+  else if (a === 'new') { if (EXT.fab[S.tab]) EXT.fab[S.tab](); else if (tasksOn()) openNewTask(); else EXT.fab.requests(); }
   else if (a === 'view') openViewer(b.getAttribute('data-fid'));
   else if (a === 'vclose') closeViewer();
   else if (a === 'dl') downloadCur();
