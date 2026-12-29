@@ -130,6 +130,7 @@ td{padding:10px 8px;border-top:1px solid var(--soft);vertical-align:top}
 .sb-cancelled,.sb-to-do,.sb-new{background:#E6E6E6;color:#555}
 select.sb{border:0;appearance:none;-webkit-appearance:none;cursor:pointer;padding:6px 26px 6px 12px;min-height:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;background-repeat:no-repeat;max-width:100%}
 .cl{color:var(--ink);font-size:14px}.cl.tbc{color:var(--amber)}
+.sbox{display:flex;gap:8px}.sbx{flex:1;border-radius:14px;padding:10px 12px;text-align:center}.sbx .n{font-size:30px;font-weight:600;line-height:1.1}.sbx .l{font-size:13px;font-weight:500}.sbx.w{background:#F6D9B5;color:#8A4A00}.sbx.a{background:#CBEBD6;color:#1E6B3A}.sbx.d{background:#2F7D4A;color:#fff}
 .grp{display:flex;align-items:center;gap:8px;margin-top:6px}
 .grp h2{font-size:18px}
 .reqn{font-size:13px;color:var(--ink);white-space:pre-wrap}
@@ -241,6 +242,12 @@ function clientOpts(cur) {
   rows('clients').forEach(function (c) { if (c.name && l.indexOf(c.name) < 0) l.push(c.name); });
   if (cur && l.indexOf(cur) < 0) l.push(cur);
   return l;
+}
+function salamBox() {
+  var rs = rows('requests'), w = rs.filter(function (r) { return r.status === 'Waiting for Salam'; }).length,
+    a = rs.filter(function (r) { return r.status === 'Salam replied'; }).length, d = rs.filter(function (r) { return r.status === 'Done'; }).length;
+  return '<div class="sbox"><div class="sbx w"><div class="n">' + w + '</div><div class="l">Waiting for Salam</div></div><div class="sbx a"><div class="n">' + a + '</div><div class="l">Salam replied</div></div>' +
+    (d ? '<div class="sbx d"><div class="n">' + d + '</div><div class="l">Done</div></div>' : '') + '</div>';
 }
 function reqGroup(r) { var m = String(r.notes || '').match(/^(Machines|Creamer & packaging|Accessories)\b/); return m ? m[1] : 'Other'; }
 function reqThumbs(r) {
@@ -646,6 +653,7 @@ function render() {
   else if (S.tab === 'ideas') h = ideasTab();
   else if (S.tab === 'files') h = filesTab();
   else if (EXT.render[S.tab]) h = EXT.render[S.tab]();
+  if ((S.tab === 'requests' || S.tab === 'home') && rows('requests').length) h = salamBox() + h;
   document.getElementById('app').innerHTML = h;
 }
 
