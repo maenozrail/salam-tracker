@@ -553,9 +553,12 @@ function sync(t) { document.getElementById('sync').textContent = t; }
 var API_KEY = (function () {
   var m = location.hash.match(/k=([A-Za-z0-9]+)/), k = m ? m[1] : '';
   try { if (k) localStorage.setItem(CFG.store + '_key', k); else k = localStorage.getItem(CFG.store + '_key') || ''; } catch (e) {}
-  if (m) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  // Keep the key in the address bar, so a bookmark or home-screen icon saves the full link
+  if (k && !m) { try { history.replaceState(null, '', location.pathname + location.search + '#k=' + k); } catch (e) {} }
   return k;
 })();
+// Pasting the full link into an open tab does not reload the page by itself
+window.addEventListener('hashchange', function () { var m = location.hash.match(/k=([A-Za-z0-9]+)/); if (m && m[1] !== API_KEY) location.reload(); });
 function gate() {
   document.body.classList.add('locked');
   sync('');
