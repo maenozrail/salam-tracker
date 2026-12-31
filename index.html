@@ -6,7 +6,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <style>
 *{box-sizing:border-box}
 :root{--pc:#B5652B;--bg:#F5F4F1;--card:#FFFFFF;--ink:#1F2328;--mute:#6B7078;--line:#E4E1DA;--soft:#EFEDE8;--red:#C2412D;--redbg:#FBE9E5;--amber:#B7791F;--amberbg:#FBF1DE;--green:#2F7D4A;--greenbg:#E3F3E7;--blue:#3E6FB0;--bluebg:#E7EEF8}
@@ -559,16 +561,54 @@ var API_KEY = (function () {
 })();
 // Pasting the full link into an open tab does not reload the page by itself
 window.addEventListener('hashchange', function () { var m = location.hash.match(/k=([A-Za-z0-9]+)/); if (m && m[1] !== API_KEY) location.reload(); });
+// The last data is kept on this device, so the page opens at once and updates in the background
+var STORE = CFG.store + '_data', SEQ = 0, READS = { getData: 1, getThumbs: 1, getFileData: 1 };
+function saveCache(d) { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
+function saveThumbs() {
+  var o = {}, n = 0;
+  Object.keys(S.thumbs).forEach(function (k) { var t = S.thumbs[k]; if (t && t.length < 80000 && n + t.length < 1500000) { o[k] = t; n += t.length; } });
+  try { localStorage.setItem(STORE + '_th', JSON.stringify(o)); } catch (e) {}
+}
+function dropCache() { try { localStorage.removeItem(STORE); localStorage.removeItem(STORE + '_th'); } catch (e) {} }
+function showCache() {
+  if (!API_KEY) return;
+  var d = null; try { d = JSON.parse(localStorage.getItem(STORE) || 'null'); S.thumbs = JSON.parse(localStorage.getItem(STORE + '_th') || '{}') || {}; } catch (e) {}
+  if (!d || !d.now) return;
+  var t = new Date(); d.today = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+  try { S.stale = true; S.data = d; if (d.people.indexOf(S.me) < 0) S.me = d.people[0]; render(); sync('Copy from ' + d.now + ' · updating…'); }
+  catch (e) { S.data = null; S.stale = false; dropCache(); }
+}
+function busy() {
+  var ae = document.activeElement;
+  return !!(S.open || CUR || S.conv || S.deciding || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) ||
+    Array.prototype.some.call(document.querySelectorAll('#app textarea'), function (x) { return x.value !== x.defaultValue; }));
+}
+// While the copy is old: browsing and adding are fine, editing waits for the new data so nobody's work is overwritten
+var STALE_OK = { me: 1, tab: 1, who: 1, stat: 1, showdone: 1, client: 1, reqall: 1, ordall: 1, close: 1, vclose: 1, view: 1, dl: 1, 'new': 1, newrow: 1, addrow: 1, createtask: 1, sendreply: 1 };
+function actKey(b) { return ['data-act', 'data-id', 'data-v', 'data-k'].map(function (k) { return b.getAttribute(k); }).join('|'); }
+function runWaiting() {
+  var w = S.waiting; S.waiting = null; if (!w || busy()) return;
+  var b = Array.prototype.filter.call(document.querySelectorAll('[data-act]'), function (x) { return actKey(x) === w; })[0];
+  if (b) b.click();
+}
 function gate() {
+  dropCache(); S.stale = false; S.waiting = null; closeModal(); closeViewer();
   document.body.classList.add('locked');
   sync('');
   document.getElementById('app').innerHTML = '<div class="gate"><h1>Ask Maen for the link</h1><div class="muted">This page needs the private link that Maen shares. Open that link once and the page remembers it on this device.</div></div>';
 }
 function api(fn, args, ok, fail) {
   if (!API_KEY) { fail(new Error('NOKEY')); return; }
+  if (!READS[fn]) SEQ++;
+  var seq = SEQ;
   fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: API_KEY, fn: fn, args: args || [] }) })
     .then(function (r) { return r.json(); })
-    .then(function (res) { if (res && res.ok) ok(res.data); else fail(new Error(res && res.error || 'Unexpected response')); })
+    .then(function (res) { if (res && res.ok) {
+      if (fn === 'getData' && seq !== SEQ) return; // something was saved meanwhile, so this copy is already old
+      if (!READS[fn]) SEQ++;
+      if (res.data && res.data.now && res.data.people) { S.stale = false; saveCache(res.data); }
+      ok(res.data);
+    } else fail(new Error(res && res.error || 'Unexpected response')); })
     .catch(function (e) { fail(new Error('No connection: ' + (e && e.message || e))); });
 }
 function call(fn, args, msg, after) {
@@ -576,19 +616,20 @@ function call(fn, args, msg, after) {
   api(fn, args, function (d) { setData(d); sync('Saved to sheet ✓'); if (msg) toast(msg); if (after) after(d); },
     function (e) { sync('Error while saving'); toast('Not saved: ' + (e && e.message || e)); load(); });
 }
-function setData(d) {
+function setData(d, quiet) {
   S.data = d;
   if (d.people.indexOf(S.me) < 0) S.me = d.people[0];
   var need = d.tasks.filter(function (t) { return t.image && !(t.image in S.thumbs); }).map(function (t) { return t.image; });
   (d.attachments || []).forEach(function (a) { if (String(a.mime).indexOf('image') === 0 && !(a.fileId in S.thumbs) && need.indexOf(a.fileId) < 0) need.push(a.fileId); });
-  if (need.length) { need.forEach(function (id) { S.thumbs[id] = ''; }); api('getThumbs', [need], function (m) { Object.keys(m).forEach(function (k) { S.thumbs[k] = m[k]; if (!m[k]) fullThumb(k); }); render(); if (S.open && S.open.kind === 'task') openTask(S.open.id, true); }, function () {}); }
+  if (need.length) { need.forEach(function (id) { S.thumbs[id] = ''; }); api('getThumbs', [need], function (m) { Object.keys(m).forEach(function (k) { S.thumbs[k] = m[k]; if (!m[k]) fullThumb(k); }); saveThumbs(); if (busy()) S.pending = true; else render(); if (S.open && S.open.kind === 'task') openTask(S.open.id, true); }, function () {}); }
+  if (quiet && busy()) { S.pending = true; return; }
   render();
   if (S.open) reopen();
 }
 function fullThumb(id) { api('getFileData', [id], function (f) { FILES[id] = f; if (String(f.mime).indexOf('image/') === 0) { S.thumbs[id] = 'data:' + f.mime + ';base64,' + f.b64; render(); } }, function () {}); }
 function load() {
-  api('getData', [], function (d) { setData(d); sync('Updated · ' + d.now.slice(11)); },
-    function (e) { var m = String(e && e.message || e); if (m === 'NOKEY' || /wrong key|Link incomplete/i.test(m)) { S.data = null; gate(); return; } if (S.data) { sync('Could not update'); return; } document.getElementById('app').innerHTML = '<div class="err">Could not read the sheet: ' + esc(e && e.message || e) + '</div>'; });
+  api('getData', [], function (d) { setData(d, true); sync('Updated · ' + d.now.slice(11)); runWaiting(); },
+    function (e) { var m = String(e && e.message || e); if (m === 'NOKEY' || /wrong key|Link incomplete/i.test(m)) { S.data = null; gate(); return; } if (S.data) { sync('Could not update · copy from ' + S.data.now); if (S.waiting) { S.waiting = null; toast('No connection to the sheet, try again shortly'); } return; } document.getElementById('app').innerHTML = '<div class="err">Could not read the sheet: ' + esc(e && e.message || e) + '</div>'; });
 }
 
 /* ---------- Tasks ---------- */
@@ -642,6 +683,7 @@ function tabsList() {
 }
 function render() {
   var d = S.data; if (!d) return;
+  S.pending = false;
   document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">I am:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('');
   var tabs = tabsList();
   if (!tabs.some(function (t) { return t[0] === S.tab; })) S.tab = tabs[0][0];
@@ -900,6 +942,7 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]');
   if (!b) { if (e.target.id === 'ov') closeModal(); return; }
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
+  if (S.stale && !STALE_OK[a]) { S.waiting = actKey(b); toast('One moment, getting the latest data…'); return; }
   if (EXT.act[a]) return EXT.act[a](b, id, v);
   if (a === 'me') { S.me = v; try { localStorage.setItem(CFG.store + '_me', v); } catch (x) {} render(); }
   else if (a === 'tab') { S.tab = v; S.stat = ''; try { localStorage.setItem(CFG.store + '_tab', v); } catch (x) {} render(); window.scrollTo(0, 0); }
@@ -939,11 +982,12 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('viewer').classList.contains('show')) closeViewer(); else closeModal();
 });
 
+function refresh() { if (!document.hidden && !busy()) load(); }
+showCache();
 load();
-setInterval(function () {
-  var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
-  if (!document.hidden && !S.open && !CUR && !S.conv && !S.deciding && !typing) load();
-}, 60000);
+setInterval(refresh, 60000);
+setInterval(function () { if (S.pending && !busy()) render(); }, 2000);
+document.addEventListener('visibilitychange', refresh);
 </script>
 </body>
 </html>
